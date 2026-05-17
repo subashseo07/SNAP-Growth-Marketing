@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/" />
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Blog | SNAP Growth Marketing</title>
+  <meta name="description" id="page-desc" content="" />
+  <!-- Open Graph / SEO -->
+  <link rel="canonical" href="https://snapgrowthmarketing.com/blog/" />
+  <meta property="og:site_name" content="SNAP Growth Marketing" />
+  <meta property="og:title" content="Blog | SNAP Growth Marketing" />
+  <meta property="og:description" content="" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://snapgrowthmarketing.com/blog/" />
+  <meta property="og:image" content="https://snapgrowthmarketing.com/images/uploads/snap-growth-marketing-logo-png.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Blog | SNAP Growth Marketing" />
+  <meta name="twitter:description" content="" />
+  <meta name="twitter:image" content="https://snapgrowthmarketing.com/images/uploads/snap-growth-marketing-logo-png.webp" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/webp" href="/images/uploads/snap-growth-marketing-logo-png.webp" />
+  <link rel="apple-touch-icon" href="/images/uploads/snap-growth-marketing-logo-png.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css?v=20260423e" />
+  <link rel="stylesheet" href="css/mobile.css?v=20260423e" />
+  <style>
+    /* Article-specific styles */
+    .article-hero{
+      position:relative;min-height:560px;display:flex;align-items:flex-end;
+      background:#081220;overflow:hidden;
+      padding-top:180px; /* clear fixed navbar (logo 110px + padding) */
+    }
+    .article-hero-img{
+      position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.45;
+    }
+    .article-hero-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(5,12,24,0.98) 0%,rgba(5,12,24,0.4) 60%,transparent 100%);
+    }
+    .article-hero-content{position:relative;z-index:2;padding:32px 0 44px;width:100%;}
+    .article-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;}
+    .article-hero-content h1{font-size:clamp(1.6rem,3.5vw,2.6rem);font-weight:800;color:#f8fafc;line-height:1.25;max-width:800px;margin-bottom:16px;}
+    .article-hero-content .excerpt{color:#94a3b8;font-size:1.05rem;max-width:680px;line-height:1.7;}
+    .article-author-row{display:flex;align-items:center;gap:14px;margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);}
+    .author-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#0055cc,#22c55e);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:1rem;flex-shrink:0;}
+    .author-info strong{display:block;color:#f8fafc;font-size:0.9rem;}
+    .author-info span{color:#64748b;font-size:0.8rem;}
+
+    /* Article body */
+    .article-layout{display:grid;grid-template-columns:1fr 320px;gap:48px;align-items:start;padding:56px 0 80px;}
+    .article-body{
+      color:#cbd5e1;font-size:1.02rem;line-height:1.85;
+    }
+    .article-body h2{font-size:1.55rem;font-weight:800;color:#f8fafc;margin:40px 0 16px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.06);}
+    .article-body h3{font-size:1.2rem;font-weight:700;color:#e2e8f0;margin:28px 0 12px;}
+    .article-body h4{font-size:1rem;font-weight:700;color:#e2e8f0;margin:20px 0 8px;}
+    .article-body p{margin-bottom:18px;}
+    .article-body ul,.article-body ol{margin:12px 0 20px 24px;}
+    .article-body li{margin-bottom:8px;}
+    .article-body strong{color:#f1f5f9;}
+    .article-body a{color:#1a7af0;text-decoration:underline;}
+    .article-body blockquote{border-left:4px solid #0055cc;margin:28px 0;padding:16px 20px;background:rgba(0,85,204,0.1);border-radius:0 10px 10px 0;color:#94a3b8;font-style:italic;}
+    .article-body table{width:100%;border-collapse:collapse;margin:20px 0;font-size:0.9rem;}
+    .article-body th,.article-body td{padding:11px 14px;border:1px solid rgba(255,255,255,0.1);text-align:left;}
+    .article-body th{background:rgba(255,255,255,0.07);font-weight:700;color:#f8fafc;}
+    .article-body img{max-width:100%;border-radius:12px;margin:16px 0;}
+    .article-body hr{border:none;border-top:1px solid rgba(255,255,255,0.08);margin:36px 0;}
+
+    /* Tags row */
+    .article-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);}
+    .article-tag{padding:5px 14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:20px;font-size:0.8rem;color:#64748b;}
+
+    /* Sidebar */
+    .article-sidebar{position:sticky;top:90px;}
+    .sidebar-widget{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;margin-bottom:20px;}
+    .sidebar-widget h4{font-size:0.95rem;font-weight:700;color:#f8fafc;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+    .sidebar-widget h4 i{color:#0055cc;}
+    .toc-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+    .toc-list li a{font-size:0.84rem;color:#64748b;display:flex;align-items:flex-start;gap:8px;transition:color 0.2s;}
+    .toc-list li a:before{content:'→';flex-shrink:0;color:#0055cc;}
+    .toc-list li a:hover{color:#e2e8f0;}
+    .related-post{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+    .related-post:last-child{border-bottom:none;}
+    .rp-thumb{width:52px;height:52px;border-radius:8px;object-fit:cover;flex-shrink:0;background:rgba(255,255,255,0.06);}
+    .rp-thumb-placeholder{width:52px;height:52px;border-radius:8px;background:rgba(0,85,204,0.15);display:flex;align-items:center;justify-content:center;color:#0055cc;flex-shrink:0;}
+    .rp-text strong{display:block;font-size:0.82rem;color:#e2e8f0;line-height:1.3;margin-bottom:4px;}
+    .rp-text span{font-size:0.75rem;color:#475569;}
+
+    /* CTA widget */
+    .cta-widget{background:linear-gradient(135deg,rgba(0,85,204,0.2),rgba(34,197,94,0.1));border:1px solid rgba(0,85,204,0.3);}
+    .cta-widget h4{color:#f8fafc;}
+    .cta-widget p{color:#94a3b8;font-size:0.84rem;margin-bottom:16px;}
+    .progress-bar{height:4px;background:rgba(255,255,255,0.1);border-radius:2px;margin:8px 0 16px;overflow:hidden;}
+    .progress-fill{height:100%;background:linear-gradient(90deg,#0055cc,#22c55e);border-radius:2px;width:0%;transition:width 0.1s;}
+
+    /* Share buttons */
+    .share-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:32px;}
+    .share-btn{padding:8px 16px;border-radius:8px;font-size:0.82rem;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;border:none;transition:opacity 0.2s;}
+    .share-btn:hover{opacity:0.85;}
+    .share-wa{background:#25D366;color:#fff;}
+    .share-li{background:#0A66C2;color:#fff;}
+    .share-tw{background:#1DA1F2;color:#fff;}
+    .share-copy{background:rgba(255,255,255,0.1);color:#e2e8f0;border:1px solid rgba(255,255,255,0.15);}
+
+    /* Not found */
+    .not-found{text-align:center;padding:100px 20px;}
+    .not-found h2{font-size:2rem;color:#f8fafc;margin-bottom:12px;}
+    .not-found p{color:#64748b;margin-bottom:24px;}
+
+    @media(max-width:1024px){
+      .article-layout{grid-template-columns:1fr;}
+      .article-sidebar{position:static;}
+      .article-hero{padding-top:160px;min-height:480px;}
+    }
+    @media(max-width:768px){
+      .article-hero-content h1{font-size:1.5rem;}
+      .article-body{font-size:0.95rem;}
+    }
+    @media(max-width:640px){
+      .article-hero{padding-top:140px;min-height:420px;}
+      .article-hero-content{padding:20px 0 32px;}
+    }
+  </style>
+</head>
+<body>
+  <div id="preloader"><div class="preloader-inner"><div class="preloader-logo">SNAP<span>.</span></div><div class="preloader-bar"><div class="preloader-fill"></div></div></div></div>
+  <header id="navbar"><div id="header-inject"></div></header>
+
+  <!-- ARTICLE HERO (populated by JS) -->
+  <div id="article-hero-wrap"></div>
+
+  <!-- ARTICLE CONTENT -->
+  <section class="section-blog-page" id="article-section" style="padding-top:0;">
+    <div class="container">
+      <div class="article-layout" id="article-layout">
+        <div class="not-found" id="not-found-msg" style="display:none;">
+          <i class="fas fa-file-alt" style="font-size:3rem;color:#334155;margin-bottom:16px;display:block;"></i>
+          <h2>Post Not Found</h2>
+          <p>This blog post doesn't exist or may have been removed.</p>
+          <a href="blog.html" class="btn-primary"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+        </div>
+        <div id="article-body-content"></div>
+        <aside class="article-sidebar" id="article-sidebar" style="display:none;">
+          <!-- Reading Progress -->
+          <div class="sidebar-widget">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-size:0.8rem;color:#64748b;font-weight:600;">Reading Progress</span>
+              <span style="font-size:0.8rem;color:#22c55e;font-weight:700;" id="read-pct">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="read-bar"></div></div>
+          </div>
+          <!-- Table of Contents -->
+          <div class="sidebar-widget" id="toc-widget">
+            <h4><i class="fas fa-list"></i> Table of Contents</h4>
+            <ul class="toc-list" id="toc-list"></ul>
+          </div>
+          <!-- Related Posts -->
+          <div class="sidebar-widget">
+            <h4><i class="fas fa-newspaper"></i> Related Posts</h4>
+            <div id="related-posts"></div>
+          </div>
+          <!-- CTA -->
+          <div class="sidebar-widget cta-widget">
+            <h4><i class="fas fa-rocket"></i> Free Website Audit</h4>
+            <p>Get a detailed audit of your website's SEO, speed, and conversion issues — completely free.</p>
+            <a href="contact.html" class="btn-primary btn-full" style="font-size:0.85rem;"><i class="fas fa-chart-bar"></i> Request Free Audit</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer"><div id="footer-inject"></div></footer>
+  <a href="https://wa.me/917397393219" target="_blank" class="whatsapp-float" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i><span class="wa-tooltip">Chat with us!</span><span class="wa-pulse"></span></a>
+
+  <script src="js/blog-seed.js?v=20260423e"></script>
+  <script src="js/components.js?v=20260423e"></script>
+  <script src="js/main.js?v=20260423e"></script>
+  <script>
+    (function(){
+      // Get slug from URL
+      const params = new URLSearchParams(location.search);
+      const slug = params.get('slug');
+      if(!slug){ showNotFound(); return; }
+
+      // Find post
+      const posts = JSON.parse(localStorage.getItem('snap_blog_posts')||'[]');
+      const post = posts.find(p=>p.slug===slug || p.id===slug);
+      if(!post){ showNotFound(); return; }
+
+      // Update page meta
+      document.getElementById('page-title').textContent = (post.seoTitle||post.title)+' | SNAP Growth Marketing';
+      document.getElementById('page-desc').setAttribute('content', post.seoDesc||post.excerpt||'');
+
+      // Update OG meta tags dynamically
+      const ogImg = post.image ? 'https://snapgrowthmarketing.com/' + post.image : 'https://snapgrowthmarketing.com/images/uploads/snap-growth-marketing-logo-png.webp';
+      const ogImgAlt = post.imageAlt || post.title;
+      document.querySelector('meta[property="og:title"]').setAttribute('content', (post.seoTitle||post.title));
+      document.querySelector('meta[property="og:description"]').setAttribute('content', post.seoDesc||post.excerpt||'');
+      document.querySelector('meta[property="og:image"]').setAttribute('content', ogImg);
+      document.querySelector('meta[name="twitter:title"]').setAttribute('content', (post.seoTitle||post.title));
+      document.querySelector('meta[name="twitter:description"]').setAttribute('content', post.seoDesc||post.excerpt||'');
+      document.querySelector('meta[name="twitter:image"]').setAttribute('content', ogImg);
+      document.querySelector('link[rel="canonical"]').setAttribute('href', 'https://snapgrowthmarketing.com/blog-post/?slug=' + post.slug);
+
+      // Build hero
+      const heroDate = post.date ? new Date(post.date).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}) : '';
+      document.getElementById('article-hero-wrap').innerHTML = `
+        <div class="article-hero">
+          ${post.image?`<img src="${post.image}" alt="${post.imageAlt||post.title}" title="${post.title}" class="article-hero-img" loading="eager" onerror="this.style.display='none'" />`:''}
+          <div class="article-hero-overlay"></div>
+          <div class="container" style="position:relative;z-index:2;">
+            <div class="article-hero-content">
+              <nav class="breadcrumb" style="margin-bottom:16px;">
+                <a href="index.html">Home</a><span>/</span><a href="blog.html">Blog</a><span>/</span>
+                <span class="bc-current">${post.category||'Article'}</span>
+              </nav>
+              <div class="article-meta-row">
+                <span class="blog-cat" style="background:${catColor(post.category)};color:#fff;padding:5px 14px;border-radius:20px;font-size:0.8rem;font-weight:700;">${post.category||'General'}</span>
+                <span style="color:#64748b;font-size:0.85rem;display:flex;align-items:center;gap:5px;"><i class="fas fa-clock"></i> ${post.readTime||5} min read</span>
+                <span style="color:#64748b;font-size:0.85rem;display:flex;align-items:center;gap:5px;"><i class="fas fa-calendar-alt"></i> ${heroDate}</span>
+              </div>
+              <h1>${post.title}</h1>
+              <p class="excerpt">${post.excerpt||''}</p>
+              <div class="article-author-row">
+                <div class="author-avatar">S</div>
+                <div class="author-info">
+                  <strong>Subash Chandra Bose</strong>
+                  <span>Founder, SNAP Growth Marketing • ${heroDate}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+      // Build article body
+      const tagsHtml = (post.tags||[]).map(t=>`<span class="article-tag">#${t}</span>`).join('');
+      document.getElementById('article-body-content').innerHTML = `
+        <article class="article-body">
+          ${post.content||'<p>Content coming soon.</p>'}
+          <div class="article-tags">${tagsHtml}</div>
+          <div class="share-btns">
+            <span style="color:#64748b;font-size:0.82rem;align-self:center;font-weight:600;">Share:</span>
+            <button class="share-btn share-wa" onclick="window.open('https://wa.me/?text='+encodeURIComponent('${post.title} - '+location.href))"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+            <button class="share-btn share-li" onclick="window.open('https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(location.href))"><i class="fab fa-linkedin-in"></i> LinkedIn</button>
+            <button class="share-btn share-copy" onclick="navigator.clipboard.writeText(location.href);this.innerHTML='<i class=\'fas fa-check\'></i> Copied!'"><i class="fas fa-link"></i> Copy Link</button>
+          </div>
+        </article>`;
+
+      // Show sidebar
+      document.getElementById('article-sidebar').style.display = 'block';
+
+      // Table of contents
+      const headings = document.querySelectorAll('.article-body h2');
+      const tocList = document.getElementById('toc-list');
+      if(headings.length){
+        headings.forEach((h,i)=>{
+          h.id = 'section-'+i;
+          const li = document.createElement('li');
+          li.innerHTML = `<a href="#section-${i}">${h.textContent}</a>`;
+          tocList.appendChild(li);
+        });
+      } else {
+        document.getElementById('toc-widget').style.display = 'none';
+      }
+
+      // Related posts
+      const related = posts.filter(p=>p.id!==post.id&&p.status==='published').slice(0,3);
+      const rp = document.getElementById('related-posts');
+      rp.innerHTML = related.map(p=>`
+        <a href="blog-post.html?slug=${p.slug}" class="related-post" style="text-decoration:none;">
+          ${p.image
+            ?`<img src="${p.image}" alt="${p.imageAlt||p.title}" title="${p.title}" class="rp-thumb" loading="lazy" onerror="this.style.display='none'" />`
+            :`<div class="rp-thumb-placeholder"><i class="fas fa-file-alt"></i></div>`}
+          <div class="rp-text">
+            <strong>${p.title}</strong>
+            <span><i class="fas fa-clock"></i> ${p.readTime||5} min • ${p.category||'Blog'}</span>
+          </div>
+        </a>`).join('');
+
+      // Reading progress
+      window.addEventListener('scroll',()=>{
+        const art = document.getElementById('article-body-content');
+        if(!art) return;
+        const rect = art.getBoundingClientRect();
+        const total = art.offsetHeight;
+        const scrolled = Math.max(0, -rect.top);
+        const pct = Math.min(100, Math.round((scrolled/total)*100));
+        document.getElementById('read-pct').textContent = pct+'%';
+        document.getElementById('read-bar').style.width = pct+'%';
+      });
+
+      function catColor(cat){
+        const m={'SEO Tips':'#0055cc','Web Development':'#06b6d4','Digital Marketing':'#f97316','Ecommerce':'#8b5cf6','Social Media':'#ec4899','Branding':'#eab308'};
+        return m[cat]||'#0055cc';
+      }
+
+      function showNotFound(){
+        document.getElementById('not-found-msg').style.display='block';
+        document.getElementById('article-body-content').style.display='none';
+      }
+    })();
+  </script>
+  <script src="js/inject.js?v=20260423e" defer></script>
+</body>
+</html>

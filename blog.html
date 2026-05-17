@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/" />
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog & Insights | SNAP Growth Marketing</title>
+  <meta name="description" content="Expert articles on SEO, web development, and digital marketing strategy from the SNAP Growth Marketing team." />
+  <!-- Open Graph / SEO -->
+  <link rel="canonical" href="https://snapgrowthmarketing.com/blog/" />
+  <meta property="og:site_name" content="SNAP Growth Marketing" />
+  <meta property="og:title" content="Blog & Insights | SNAP Growth Marketing" />
+  <meta property="og:description" content="Expert articles on SEO, web development, and digital marketing strategy from the SNAP Growth Marketing team." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://snapgrowthmarketing.com/blog/" />
+  <meta property="og:image" content="https://snapgrowthmarketing.com/images/uploads/snap-growth-marketing-logo-png.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Blog & Insights | SNAP Growth Marketing" />
+  <meta name="twitter:description" content="Expert articles on SEO, web development, and digital marketing strategy from the SNAP Growth Marketing team." />
+  <meta name="twitter:image" content="https://snapgrowthmarketing.com/images/uploads/snap-growth-marketing-logo-png.webp" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/webp" href="/images/uploads/snap-growth-marketing-logo-png.webp" />
+  <link rel="apple-touch-icon" href="/images/uploads/snap-growth-marketing-logo-png.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css?v=20260423e" />
+  <link rel="stylesheet" href="css/mobile.css?v=20260423e" />
+</head>
+<body>
+  <div id="preloader"><div class="preloader-inner"><div class="preloader-logo">SNAP<span>.</span></div><div class="preloader-bar"><div class="preloader-fill"></div></div></div></div>
+  <header id="navbar"><div id="header-inject"></div></header>
+
+  <section class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="page-hero-blob phb1"></div><div class="page-hero-blob phb2"></div>
+    <div class="container">
+      <div class="page-hero-content reveal-up">
+        <nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span class="bc-current">Blog</span></nav>
+        <span class="section-badge">Knowledge Hub</span>
+        <h1>Digital Marketing <span class="gradient-text">Insights & Tips</span></h1>
+        <p class="hero-sub-text">Expert articles on SEO, web development, social media, and digital strategy to help you grow your business online.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-blog-page">
+    <div class="container">
+      <!-- Filter Bar -->
+      <div class="blog-filter-bar" id="blog-filter-bar">
+        <button class="blog-filter-btn active" data-cat="">All Posts</button>
+        <!-- Category buttons injected by JS -->
+      </div>
+
+      <div class="blog-layout">
+        <!-- Main Posts -->
+        <div>
+          <div class="blog-main-grid" id="blog-grid">
+            <!-- Posts injected by JS -->
+          </div>
+          <div id="blog-empty" style="display:none;text-align:center;padding:60px 20px;color:#64748b;">
+            <i class="fas fa-search" style="font-size:2.5rem;display:block;margin-bottom:12px;color:#334155;"></i>
+            <p>No posts found in this category.</p>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="blog-sidebar reveal-right">
+          <div class="blog-sidebar-widget">
+            <h4>Browse Categories</h4>
+            <div class="widget-cats" id="widget-cats"><!-- injected --></div>
+          </div>
+          <div class="blog-sidebar-widget">
+            <h4>Recent Posts</h4>
+            <div class="recent-posts" id="recent-posts-sidebar"><!-- injected --></div>
+          </div>
+          <div class="blog-sidebar-widget">
+            <h4>Get a Free Audit</h4>
+            <p style="color:var(--clr-muted);font-size:0.88rem;margin-bottom:16px">Find out exactly what's stopping your website from ranking and converting.</p>
+            <a href="contact.html" class="btn-primary btn-full" style="font-size:0.85rem"><i class="fas fa-chart-bar"></i> Request Free Audit</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer"><div id="footer-inject"></div></footer>
+  <a href="https://wa.me/917397393219" target="_blank" class="whatsapp-float" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i><span class="wa-tooltip">Chat with us!</span><span class="wa-pulse"></span></a>
+
+  <script src="js/blog-seed.js?v=20260423e"></script>
+  <script src="js/components.js?v=20260423e"></script>
+  <script src="js/main.js?v=20260423e"></script>
+  <script>
+  (function(){
+    const CAT_COLORS = {
+      'SEO Tips':'#0055cc','Web Development':'#06b6d4','Digital Marketing':'#f97316',
+      'Ecommerce':'#8b5cf6','Social Media':'#ec4899','Branding':'#eab308',
+      'Social Media Marketing':'#ec4899','Business Growth':'#22c55e',
+      'Case Study':'#f59e0b','Company News':'#ef4444','Web Design':'#10b981',
+      'General':'#64748b'
+    };
+
+    function catColor(c){ return CAT_COLORS[c]||'#0055cc'; }
+    function fmtDate(d){
+      if(!d) return '';
+      const dt = new Date(d);
+      if(isNaN(dt)) return d;
+      return dt.toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+    }
+
+    function getPosts(){
+      try{ return JSON.parse(localStorage.getItem('snap_blog_posts')||'[]'); }
+      catch(e){ return []; }
+    }
+
+    function renderPosts(cat){
+      let posts = getPosts().filter(p=>p.status==='published');
+      if(cat) posts = posts.filter(p=>p.category===cat);
+
+      const grid = document.getElementById('blog-grid');
+      const empty = document.getElementById('blog-empty');
+      if(!posts.length){ grid.innerHTML=''; empty.style.display='block'; return; }
+      empty.style.display='none';
+
+      grid.innerHTML = posts.map((p,i)=>`
+        <div class="blog-post-card reveal-up" data-delay="${(i%2)*80}">
+          <a href="blog-post.html?slug=${p.slug}" class="bp-img-link">
+            <div class="bp-img" style="position:relative;overflow:hidden;">
+              ${p.image
+                ?`<img src="${p.image}" alt="${p.imageAlt||p.title}" title="${p.title}" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,rgba(0,85,204,0.3),rgba(34,197,94,0.1))';this.style.display='none';" />`
+                :`<div style="width:100%;height:100%;background:linear-gradient(135deg,rgba(0,85,204,0.3),rgba(34,197,94,0.1));display:flex;align-items:center;justify-content:center;"><i class="fas fa-file-alt" style="font-size:2.5rem;color:#1a7af0;opacity:0.6;"></i></div>`
+              }
+            </div>
+          </a>
+          <div class="bp-body">
+            <div class="blog-meta">
+              <span class="blog-cat" style="background:${catColor(p.category)};color:#fff;">${p.category||'General'}</span>
+              <span><i class="fas fa-clock"></i> ${p.readTime||5} min</span>
+              <span><i class="fas fa-calendar"></i> ${fmtDate(p.date)}</span>
+              ${p.featured?'<span style="color:#eab308;"><i class="fas fa-star"></i></span>':''}
+            </div>
+            <h3>${p.title}</h3>
+            <p>${p.excerpt||''}</p>
+            <a href="blog-post.html?slug=${p.slug}" class="blog-link">Read Article <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      `).join('');
+
+      // Re-trigger reveal animations
+      if(typeof window.initReveal === 'function') window.initReveal();
+    }
+
+    function renderSidebar(){
+      const posts = getPosts().filter(p=>p.status==='published');
+
+      // Category counts
+      const cats = {};
+      posts.forEach(p=>{ const c=p.category||'General'; cats[c]=(cats[c]||0)+1; });
+
+      // Category filter buttons
+      const filterBar = document.getElementById('blog-filter-bar');
+      Object.keys(cats).forEach(c=>{
+        const btn = document.createElement('button');
+        btn.className = 'blog-filter-btn';
+        btn.dataset.cat = c;
+        btn.textContent = c;
+        filterBar.appendChild(btn);
+      });
+
+      // Widget categories
+      const wc = document.getElementById('widget-cats');
+      if(Object.keys(cats).length){
+        wc.innerHTML = Object.entries(cats)
+          .sort((a,b)=>b[1]-a[1])
+          .map(([k,v])=>`
+          <div class="widget-cat" onclick="filterByCat('${k}')" style="cursor:pointer;">
+            <span style="display:flex;align-items:center;gap:8px;">
+              <span style="width:8px;height:8px;border-radius:50%;background:${catColor(k)};flex-shrink:0;"></span>
+              ${k}
+            </span>
+            <span>${v}</span>
+          </div>`).join('');
+      } else {
+        wc.innerHTML = '<p style="color:#64748b;font-size:0.85rem;">No categories yet.</p>';
+      }
+
+      // Recent posts
+      const rp = document.getElementById('recent-posts-sidebar');
+      rp.innerHTML = posts.slice(0,4).map(p=>`
+        <div class="recent-post">
+          <div class="rp-img" style="${p.image?'padding:0;overflow:hidden;':('background:rgba(0,85,204,0.15)')}">
+            ${p.image
+              ?`<img src="${p.image}" alt="${p.imageAlt||p.title}" title="${p.title}" style="width:100%;height:100%;object-fit:cover;" loading="lazy" onerror="this.parentElement.innerHTML='<i class=\'fas fa-file-alt\' style=\'color:#0055cc\'></i>'" />`
+              :`<i class="fas fa-file-alt" style="color:#0055cc"></i>`
+            }
+          </div>
+          <div class="rp-text">
+            <a href="blog-post.html?slug=${p.slug}" style="text-decoration:none;">
+              <strong>${p.title}</strong>
+            </a>
+            <span><i class="fas fa-calendar"></i> ${fmtDate(p.date)}</span>
+          </div>
+        </div>`).join('');
+    }
+
+    window.filterByCat = function(cat){
+      document.querySelectorAll('.blog-filter-btn').forEach(b=>{
+        b.classList.toggle('active', b.dataset.cat===cat);
+      });
+      renderPosts(cat);
+    };
+
+    // Filter button clicks
+    document.addEventListener('click',function(e){
+      const btn = e.target.closest('.blog-filter-btn');
+      if(!btn) return;
+      document.querySelectorAll('.blog-filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPosts(btn.dataset.cat);
+    });
+
+    renderSidebar();
+    renderPosts('');
+  })();
+  </script>
+
+  <!-- All blog listing styles are now in css/style.css -->
+  <script src="js/inject.js?v=20260423e" defer></script>
+</body>
+</html>

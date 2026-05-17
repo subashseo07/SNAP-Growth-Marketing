@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | SNAP Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    .welcome-bar{background:linear-gradient(135deg,rgba(0,85,204,0.15),rgba(34,197,94,0.1));border:1px solid rgba(0,85,204,0.2);border-radius:16px;padding:20px 28px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+    .welcome-bar h2{font-size:1.2rem;color:#f8fafc;font-weight:800;margin-bottom:4px;}
+    .welcome-bar p{color:#64748b;font-size:0.86rem;}
+    .welcome-actions{display:flex;gap:10px;}
+    .wa-btn{padding:9px 18px;border-radius:10px;font-size:0.84rem;font-weight:600;border:none;cursor:pointer;font-family:inherit;text-decoration:none;display:flex;align-items:center;gap:7px;}
+    .wa-btn-primary{background:linear-gradient(135deg,#0055cc,#22c55e);color:#fff;}
+    .wa-btn-outline{background:rgba(255,255,255,0.06);color:#94a3b8;border:1px solid rgba(255,255,255,0.12);}
+    .recent-leads{margin-top:0;}
+    .lead-item{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+    .lead-item:last-child{border-bottom:none;}
+    .li-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#0055cc,#22c55e);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:0.9rem;flex-shrink:0;}
+    .li-info{flex:1;margin:0 12px;}
+    .li-name{font-weight:700;color:#e2e8f0;font-size:0.9rem;}
+    .li-meta{font-size:0.78rem;color:#64748b;}
+    .li-actions{display:flex;gap:6px;}
+    .li-btn{padding:4px 10px;border-radius:7px;font-size:0.75rem;border:none;cursor:pointer;font-family:inherit;}
+    .li-wa{background:rgba(37,211,102,0.2);color:#25D366;}
+    .li-mail{background:rgba(0,85,204,0.2);color:#1a7af0;}
+    .new-badge{display:inline-block;background:linear-gradient(135deg,#22c55e,#0055cc);color:#fff;font-size:0.65rem;font-weight:800;padding:2px 6px;border-radius:4px;margin-left:6px;}
+    .dash-two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+    @media(max-width:768px){.dash-two-col{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <img src="../images/logo.png" alt="SNAP" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+      <span style="display:none;font-size:1.2rem;font-weight:800;color:#fff;">SNAP<span style="color:#22c55e;">.</span></span>
+      <span class="sidebar-label">Admin Panel</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item active"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+      <a href="blog-editor.html" class="nav-item"><i class="fas fa-pen-nib"></i><span>New Post</span></a>
+      <a href="blog-manager.html" class="nav-item"><i class="fas fa-list-ul"></i><span>All Posts</span></a>
+      <a href="leads.html" class="nav-item" id="nav-leads"><i class="fas fa-users"></i><span>Leads <span class="new-badge" id="leads-badge" style="display:none;">0</span></span></a>
+      <a href="media.html" class="nav-item"><i class="fas fa-images"></i><span>Media</span></a>
+      <a href="site-settings.html" class="nav-item"><i class="fas fa-code"></i><span>Code Injector</span></a>
+      <div class="nav-divider"></div>
+      <a href="../index.html" class="nav-item" target="_blank"><i class="fas fa-external-link-alt"></i><span>View Site</span></a>
+      <a href="../blog.html" class="nav-item" target="_blank"><i class="fas fa-rss"></i><span>View Blog</span></a>
+      <div class="nav-divider"></div>
+      <a href="#" class="nav-item nav-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title">Dashboard Overview</div>
+      <div class="topbar-actions">
+        <a href="blog-editor.html" class="btn-new-post"><i class="fas fa-plus"></i> New Blog Post</a>
+        <div class="topbar-user"><i class="fas fa-user-circle"></i> Admin</div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Welcome -->
+      <div class="welcome-bar">
+        <div>
+          <h2>Welcome back, Subash 👋</h2>
+          <p>Here's what's happening with your website today.</p>
+        </div>
+        <div class="welcome-actions">
+          <a href="blog-editor.html" class="wa-btn wa-btn-primary"><i class="fas fa-pen-nib"></i> Write Post</a>
+          <a href="leads.html" class="wa-btn wa-btn-outline"><i class="fas fa-users"></i> View Leads</a>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="--c:#0055cc"><i class="fas fa-file-alt"></i></div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-label">Total Posts</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="--c:#22c55e"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-published">0</div>
+            <div class="stat-label">Published</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="--c:#ef4444"><i class="fas fa-users"></i></div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-leads">0</div>
+            <div class="stat-label">Total Leads</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="--c:#f97316"><i class="fas fa-images"></i></div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-media">0</div>
+            <div class="stat-label">Media Files</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two columns -->
+      <div class="dash-two-col">
+        <!-- RECENT LEADS -->
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-inbox"></i> Recent Leads</h3>
+            <a href="leads.html" class="link-all">View All</a>
+          </div>
+          <div id="recent-leads">
+            <div class="empty-state"><i class="fas fa-users"></i><p>No leads yet. They'll appear here when someone fills your contact form.</p></div>
+          </div>
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="dash-card">
+          <div class="dash-card-header"><h3><i class="fas fa-bolt"></i> Quick Actions</h3></div>
+          <div class="quick-actions">
+            <a href="blog-editor.html" class="qa-btn qa-primary">
+              <i class="fas fa-pen-nib"></i>
+              <strong>Write New Post</strong>
+              <span>Create and publish a blog article</span>
+            </a>
+            <a href="media.html" class="qa-btn">
+              <i class="fas fa-images"></i>
+              <strong>Upload Media</strong>
+              <span>Add images to your library</span>
+            </a>
+            <a href="leads.html" class="qa-btn">
+              <i class="fas fa-download"></i>
+              <strong>Export Leads CSV</strong>
+              <span>Download all leads as spreadsheet</span>
+            </a>
+            <a href="blog-editor.html?template=howto" class="qa-btn">
+              <i class="fas fa-list-ol"></i>
+              <strong>How-To Guide Template</strong>
+              <span>Step-by-step tutorial format</span>
+            </a>
+            <a href="blog-editor.html?template=casestudy" class="qa-btn">
+              <i class="fas fa-chart-line"></i>
+              <strong>Case Study Template</strong>
+              <span>Client success story format</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT POSTS -->
+      <div class="dash-card" style="margin-bottom:20px;">
+        <div class="dash-card-header">
+          <h3><i class="fas fa-clock"></i> Recent Blog Posts</h3>
+          <a href="blog-manager.html" class="link-all">View All</a>
+        </div>
+        <div class="post-list" id="recent-posts">
+          <div class="empty-state"><i class="fas fa-pen-nib"></i><p>No posts yet. <a href="blog-editor.html">Create your first post!</a></p></div>
+        </div>
+      </div>
+
+      <!-- CATEGORIES -->
+      <div class="dash-card">
+        <div class="dash-card-header"><h3><i class="fas fa-tags"></i> Posts by Category</h3></div>
+        <div class="cat-grid" id="cat-grid">
+          <div class="empty-state" style="padding:24px;"><i class="fas fa-tags"></i><p>No categories yet</p></div>
+        </div>
+      </div>
+
+      <!-- CHANGE PASSWORD -->
+      <div class="dash-card" style="margin-top:20px;">
+        <div class="dash-card-header">
+          <h3><i class="fas fa-lock" style="color:#f97316;"></i> Change Password</h3>
+        </div>
+        <div style="max-width:420px;">
+          <div style="margin-bottom:14px;">
+            <label class="editor-label"><i class="fas fa-key"></i> Current Password</label>
+            <div style="position:relative;">
+              <input type="password" id="pw-current" class="editor-input" placeholder="Enter current password" />
+              <button type="button" onclick="togglePwVis('pw-current','icon-cur')" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:#64748b;cursor:pointer;"><i class="fas fa-eye" id="icon-cur"></i></button>
+            </div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <label class="editor-label"><i class="fas fa-lock"></i> New Password</label>
+            <div style="position:relative;">
+              <input type="password" id="pw-new" class="editor-input" placeholder="Enter new password (min 6 chars)" />
+              <button type="button" onclick="togglePwVis('pw-new','icon-new')" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:#64748b;cursor:pointer;"><i class="fas fa-eye" id="icon-new"></i></button>
+            </div>
+          </div>
+          <div style="margin-bottom:20px;">
+            <label class="editor-label"><i class="fas fa-check-circle"></i> Confirm New Password</label>
+            <div style="position:relative;">
+              <input type="password" id="pw-confirm" class="editor-input" placeholder="Re-enter new password" />
+              <button type="button" onclick="togglePwVis('pw-confirm','icon-con')" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:#64748b;cursor:pointer;"><i class="fas fa-eye" id="icon-con"></i></button>
+            </div>
+          </div>
+          <div id="pw-msg" style="margin-bottom:12px;font-size:0.85rem;display:none;"></div>
+          <button onclick="changePassword()" style="padding:11px 28px;background:linear-gradient(135deg,#f97316,#ef4444);border:none;border-radius:10px;color:#fff;font-weight:700;font-size:0.9rem;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:8px;">
+            <i class="fas fa-save"></i> Update Password
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../js/blog-seed.js"></script>
+  <script src="admin.js"></script>
+  <script>
+    requireAuth();
+
+    function getLeads(){ try{ return JSON.parse(localStorage.getItem('snap_leads')||'[]'); }catch(e){ return []; } }
+    function getMedia(){ try{ return JSON.parse(localStorage.getItem('snap_media')||'[]'); }catch(e){ return []; } }
+    function isToday(d){ const dt=new Date(d),now=new Date(); return dt.toDateString()===now.toDateString(); }
+
+    const posts = getPosts();
+    const leads = getLeads();
+    const media = getMedia();
+    const published = posts.filter(p=>p.status==='published');
+    const todayLeads = leads.filter(l=>isToday(l.date)).length;
+
+    document.getElementById('stat-total').textContent = posts.length;
+    document.getElementById('stat-published').textContent = published.length;
+    document.getElementById('stat-leads').textContent = leads.length;
+    document.getElementById('stat-media').textContent = media.length;
+
+    // Show leads badge if new leads today
+    if(todayLeads > 0){
+      const badge = document.getElementById('leads-badge');
+      badge.textContent = todayLeads;
+      badge.style.display = 'inline-block';
+    }
+
+    // Recent leads
+    const rl = document.getElementById('recent-leads');
+    if(leads.length){
+      rl.innerHTML = leads.slice(0,5).map(l=>`
+        <div class="lead-item">
+          <div class="li-avatar">${(l.name||'?')[0].toUpperCase()}</div>
+          <div class="li-info">
+            <div class="li-name">${l.name||'Unknown'}${isToday(l.date)?'<span class="new-badge">NEW</span>':''}</div>
+            <div class="li-meta">${l.email||''} • ${l.service||'General Enquiry'}</div>
+          </div>
+          <div class="li-actions">
+            ${l.phone?`<button class="li-btn li-wa" onclick="window.open('https://wa.me/${(l.phone||'').replace(/[^0-9]/g,'')}','_blank')"><i class="fab fa-whatsapp"></i></button>`:''}
+            ${l.email?`<button class="li-btn li-mail" onclick="window.open('mailto:${l.email}','_blank')"><i class="fas fa-envelope"></i></button>`:''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Recent posts
+    const rp = document.getElementById('recent-posts');
+    if(posts.length){
+      rp.innerHTML = posts.slice(0,6).map(p=>`
+        <div class="post-list-item">
+          <div class="pli-info">
+            <div class="pli-title">${p.title}</div>
+            <div class="pli-meta">
+              <span class="cat-badge" style="background:${catColor(p.category)}">${p.category||'General'}</span>
+              <span>${formatDate(p.createdAt)}</span>
+            </div>
+          </div>
+          <div class="pli-actions">
+            <span class="status-badge status-${p.status}">${p.status}</span>
+            <a href="blog-editor.html?id=${p.id}" class="pli-edit"><i class="fas fa-edit"></i></a>
+            <button class="pli-delete" onclick="deletePost('${p.id}')"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Categories
+    const cats = {};
+    posts.forEach(p=>{const c=p.category||'General';cats[c]=(cats[c]||0)+1;});
+    const cg = document.getElementById('cat-grid');
+    if(Object.keys(cats).length){
+      cg.innerHTML = Object.entries(cats).map(([k,v])=>`
+        <div class="cat-card">
+          <div class="cat-count">${v}</div>
+          <div class="cat-name">${k}</div>
+        </div>
+      `).join('');
+    }
+
+    function getAdminPassword(){ return localStorage.getItem('snap_admin_pass')||'snap@2024'; }
+
+    function togglePwVis(inputId, iconId){
+      const inp = document.getElementById(inputId);
+      const ico = document.getElementById(iconId);
+      if(inp.type==='password'){ inp.type='text'; ico.className='fas fa-eye-slash'; }
+      else { inp.type='password'; ico.className='fas fa-eye'; }
+    }
+
+    function changePassword(){
+      const current = document.getElementById('pw-current').value;
+      const newPw   = document.getElementById('pw-new').value;
+      const confirm = document.getElementById('pw-confirm').value;
+      const msg     = document.getElementById('pw-msg');
+
+      function showMsg(text, ok){
+        msg.style.display='block';
+        msg.style.background = ok ? 'rgba(34,197,94,0.15)' : 'rgba(239,68,68,0.15)';
+        msg.style.border = ok ? '1px solid rgba(34,197,94,0.3)' : '1px solid rgba(239,68,68,0.3)';
+        msg.style.color = ok ? '#22c55e' : '#f87171';
+        msg.style.padding='10px 14px';
+        msg.style.borderRadius='8px';
+        msg.innerHTML = text;
+        if(ok) setTimeout(()=>{ msg.style.display='none'; },4000);
+      }
+
+      if(!current){ showMsg('<i class="fas fa-exclamation-circle"></i> Enter your current password.', false); return; }
+      if(current !== getAdminPassword()){ showMsg('<i class="fas fa-times-circle"></i> Current password is incorrect.', false); return; }
+      if(newPw.length < 6){ showMsg('<i class="fas fa-exclamation-circle"></i> New password must be at least 6 characters.', false); return; }
+      if(newPw !== confirm){ showMsg('<i class="fas fa-times-circle"></i> Passwords do not match.', false); return; }
+
+      localStorage.setItem('snap_admin_pass', newPw);
+      document.getElementById('pw-current').value='';
+      document.getElementById('pw-new').value='';
+      document.getElementById('pw-confirm').value='';
+      showMsg('<i class="fas fa-check-circle"></i> Password updated successfully!', true);
+    }
+
+    document.getElementById('logout-btn').addEventListener('click',()=>{ sessionStorage.removeItem('snap_admin'); window.location.href='index.html'; });
+    document.getElementById('sidebar-toggle').addEventListener('click',()=>{ document.getElementById('sidebar').classList.toggle('collapsed'); });
+  </script>
+</body>
+</html>

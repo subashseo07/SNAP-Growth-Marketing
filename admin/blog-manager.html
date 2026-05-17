@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Posts | SNAP Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <img src="../images/logo.png" alt="SNAP" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+      <span style="display:none;font-size:1.2rem;font-weight:800;color:#fff;">SNAP<span style="color:#22c55e;">.</span></span>
+      <span class="sidebar-label">Admin Panel</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+      <a href="blog-editor.html" class="nav-item"><i class="fas fa-pen-nib"></i><span>New Post</span></a>
+      <a href="blog-manager.html" class="nav-item active"><i class="fas fa-list-ul"></i><span>All Posts</span></a>
+      <a href="leads.html" class="nav-item"><i class="fas fa-users"></i><span>Leads</span></a>
+      <a href="media.html" class="nav-item"><i class="fas fa-images"></i><span>Media</span></a>
+      <div class="nav-divider"></div>
+      <a href="../index.html" class="nav-item" target="_blank"><i class="fas fa-external-link-alt"></i><span>View Site</span></a>
+      <a href="../blog.html" class="nav-item" target="_blank"><i class="fas fa-rss"></i><span>View Blog</span></a>
+      <div class="nav-divider"></div>
+      <a href="#" class="nav-item nav-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title">All Blog Posts</div>
+      <div class="topbar-actions">
+        <input type="text" id="search-posts" class="topbar-search" placeholder="🔍  Search posts..." />
+        <select id="filter-status" class="topbar-filter">
+          <option value="">All Status</option>
+          <option value="published">Published</option>
+          <option value="draft">Drafts</option>
+        </select>
+        <select id="filter-cat" class="topbar-filter">
+          <option value="">All Categories</option>
+        </select>
+        <a href="blog-editor.html" class="btn-new-post"><i class="fas fa-plus"></i> New Post</a>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="posts-table-wrap">
+        <table class="posts-table" id="posts-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Author</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="posts-tbody">
+            <tr><td colspan="6" class="empty-row"><i class="fas fa-pen-nib"></i> No posts found. <a href="blog-editor.html">Create your first post!</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-overlay" id="del-modal">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-header"><h3><i class="fas fa-trash"></i> Delete Post?</h3></div>
+      <p style="color:#94a3b8;margin:16px 0 24px;">This action cannot be undone. Are you sure you want to permanently delete this post?</p>
+      <div style="display:flex;gap:12px;justify-content:flex-end;">
+        <button class="btn-outline-admin" onclick="document.getElementById('del-modal').classList.remove('open')">Cancel</button>
+        <button class="btn-delete-confirm" id="del-confirm-btn">Delete Post</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../js/blog-seed.js"></script>
+  <script src="admin.js"></script>
+  <script>
+    requireAuth();
+    let pendingDeleteId = null;
+
+    function renderTable(filter = {}) {
+      let posts = getPosts();
+      if(filter.status) posts = posts.filter(p=>p.status===filter.status);
+      if(filter.cat) posts = posts.filter(p=>p.category===filter.cat);
+      if(filter.q) posts = posts.filter(p=>p.title.toLowerCase().includes(filter.q.toLowerCase()));
+
+      // Fill category filter
+      const allPosts = getPosts();
+      const cats = [...new Set(allPosts.map(p=>p.category||'General'))];
+      const cf = document.getElementById('filter-cat');
+      cf.innerHTML = '<option value="">All Categories</option>' + cats.map(c=>`<option value="${c}">${c}</option>`).join('');
+
+      const tbody = document.getElementById('posts-tbody');
+      if(!posts.length){
+        tbody.innerHTML='<tr><td colspan="6" class="empty-row"><i class="fas fa-search"></i> No matching posts found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = posts.map(p=>`
+        <tr>
+          <td>
+            <div class="pt-title">${p.featured?'<i class="fas fa-star" style="color:#eab308;margin-right:6px;font-size:0.75rem;"></i>':''}${p.title||'Untitled'}</div>
+            <div class="pt-slug">/${p.slug||'no-slug'}</div>
+          </td>
+          <td><span class="cat-badge" style="background:${catColor(p.category)}">${p.category||'General'}</span></td>
+          <td><span class="pt-author"><i class="fas fa-user"></i> ${p.author||'Admin'}</span></td>
+          <td><span class="status-badge status-${p.status}">${p.status==='published'?'<i class="fas fa-check"></i> Published':'<i class="fas fa-pencil-alt"></i> Draft'}</span></td>
+          <td><span style="color:#64748b;font-size:0.85rem;">${formatDate(p.date||p.createdAt)}</span></td>
+          <td>
+            <div class="table-actions">
+              <a href="blog-editor.html?id=${p.id}" class="ta-btn ta-edit" title="Edit"><i class="fas fa-edit"></i></a>
+              <button class="ta-btn ta-toggle" title="${p.status==='published'?'Unpublish':'Publish'}" onclick="toggleStatus('${p.id}')">
+                <i class="fas fa-${p.status==='published'?'eye-slash':'rocket'}"></i>
+              </button>
+              <button class="ta-btn ta-delete" title="Delete" onclick="confirmDelete('${p.id}')"><i class="fas fa-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleStatus(id){
+      const posts = getPosts();
+      const post = posts.find(p=>p.id===id);
+      if(post){
+        post.status = post.status==='published'?'draft':'published';
+        savePosts(posts);
+        renderTable(currentFilter());
+        showToast(post.status==='published'?'✅ Post published!':'📝 Post moved to drafts');
+      }
+    }
+
+    function confirmDelete(id){
+      pendingDeleteId = id;
+      document.getElementById('del-modal').classList.add('open');
+    }
+    document.getElementById('del-confirm-btn').addEventListener('click',()=>{
+      if(pendingDeleteId){
+        deletePost(pendingDeleteId);
+        document.getElementById('del-modal').classList.remove('open');
+        renderTable(currentFilter());
+        showToast('🗑️ Post deleted');
+        pendingDeleteId=null;
+      }
+    });
+
+    function currentFilter(){
+      return {
+        status: document.getElementById('filter-status').value,
+        cat: document.getElementById('filter-cat').value,
+        q: document.getElementById('search-posts').value
+      };
+    }
+
+    document.getElementById('search-posts').addEventListener('input',()=>renderTable(currentFilter()));
+    document.getElementById('filter-status').addEventListener('change',()=>renderTable(currentFilter()));
+    document.getElementById('filter-cat').addEventListener('change',()=>renderTable(currentFilter()));
+
+    renderTable();
+
+    document.getElementById('logout-btn').addEventListener('click',()=>{ sessionStorage.removeItem('snap_admin'); window.location.href='index.html'; });
+    document.getElementById('sidebar-toggle').addEventListener('click',()=>{ document.getElementById('sidebar').classList.toggle('collapsed'); });
+  </script>
+</body>
+</html>

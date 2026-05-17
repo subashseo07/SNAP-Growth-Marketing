@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code Snippets | SNAP Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    /* ════════════════════════════════════════════════════
+       CODE SNIPPETS MANAGER — WordPress "Code Snippets" style
+       ════════════════════════════════════════════════════ */
+
+    /* ── PAGE HEADER ACTIONS ────────────────────── */
+    .cs-pageheader {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 22px;
+    }
+    .cs-pageheader h2 {
+      font-size: 1.25rem; font-weight: 800; color: #f8fafc;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .cs-pageheader h2 i { color: #a78bfa; }
+    .cs-ph-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-primary-cs {
+      padding: 10px 18px; background: linear-gradient(135deg, #0055cc, #22c55e);
+      color: #fff; font-weight: 700; font-size: 0.85rem; border: none; border-radius: 10px;
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 85, 204, 0.3); transition: all 0.15s;
+    }
+    .btn-primary-cs:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0, 85, 204, 0.4); }
+
+    .btn-secondary-cs {
+      padding: 10px 16px; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12); color: #cbd5e1;
+      font-weight: 600; font-size: 0.82rem; border-radius: 10px;
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: all 0.15s;
+    }
+    .btn-secondary-cs:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
+
+    /* ── STATS ROW ──────────────────────────────── */
+    .cs-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+    .cs-stat {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px; padding: 14px 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .cs-stat-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0;
+    }
+    .cs-stat-val { font-size: 1.5rem; font-weight: 800; color: #f8fafc; line-height: 1; }
+    .cs-stat-lbl { font-size: 0.74rem; color: #64748b; margin-top: 4px; }
+
+    /* ── FILTER BAR ─────────────────────────────── */
+    .cs-filterbar {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px; padding: 10px 14px; margin-bottom: 16px;
+    }
+    .cs-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .cs-tab {
+      padding: 7px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+      color: #94a3b8; background: transparent; border: 1px solid transparent;
+      cursor: pointer; transition: all 0.15s;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .cs-tab:hover { color: #e2e8f0; background: rgba(255,255,255,0.04); }
+    .cs-tab.active {
+      background: rgba(0,85,204,0.18); color: #60a5fa;
+      border-color: rgba(0,85,204,0.3);
+    }
+    .cs-tab .tab-count {
+      background: rgba(255,255,255,0.08); padding: 1px 8px; border-radius: 10px;
+      font-size: 0.7rem; min-width: 20px; text-align: center;
+    }
+    .cs-tab.active .tab-count { background: rgba(0,85,204,0.25); color: #93c5fd; }
+
+    .cs-search {
+      margin-left: auto; display: flex; align-items: center; gap: 8px;
+      padding: 7px 12px; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;
+      min-width: 200px;
+    }
+    .cs-search i { color: #475569; font-size: 0.82rem; }
+    .cs-search input {
+      background: none; border: none; outline: none; color: #e2e8f0;
+      font-size: 0.84rem; flex: 1; min-width: 0;
+    }
+    .cs-search input::placeholder { color: #475569; }
+
+    /* ── SNIPPET LIST ───────────────────────────── */
+    .cs-list {
+      background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; overflow: hidden;
+    }
+    .cs-list-head {
+      display: grid;
+      grid-template-columns: 52px 1.8fr 110px 110px 120px;
+      gap: 12px; padding: 12px 18px; align-items: center;
+      background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: #64748b; font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .cs-row {
+      display: grid;
+      grid-template-columns: 52px 1.8fr 110px 110px 120px;
+      gap: 12px; padding: 14px 18px; align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.15s;
+    }
+    .cs-row:last-child { border-bottom: none; }
+    .cs-row:hover { background: rgba(255,255,255,0.02); }
+
+    .cs-row-toggle {
+      width: 40px; height: 22px; background: rgba(255,255,255,0.08);
+      border-radius: 12px; position: relative; cursor: pointer;
+      transition: background 0.2s; flex-shrink: 0;
+    }
+    .cs-row-toggle::after {
+      content: ''; position: absolute; top: 2px; left: 2px;
+      width: 18px; height: 18px; background: #475569; border-radius: 50%;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .cs-row-toggle.on { background: rgba(34,197,94,0.35); }
+    .cs-row-toggle.on::after { transform: translateX(18px); background: #22c55e; }
+
+    .cs-row-info h4 {
+      color: #e2e8f0; font-size: 0.92rem; font-weight: 700;
+      display: flex; align-items: center; gap: 8px; margin-bottom: 3px;
+    }
+    .cs-row-info .cs-row-tag {
+      font-size: 0.68rem; font-weight: 600; padding: 2px 7px; border-radius: 6px;
+      background: rgba(139,92,246,0.15); color: #a78bfa;
+    }
+    .cs-row-info p {
+      color: #64748b; font-size: 0.78rem; line-height: 1.5;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .loc-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 20px;
+      font-size: 0.72rem; font-weight: 700;
+    }
+    .loc-head   { background: rgba(139,92,246,0.15); color: #a78bfa; border: 1px solid rgba(139,92,246,0.2); }
+    .loc-body   { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.2); }
+    .loc-footer { background: rgba(34,197,94,0.15);  color: #4ade80; border: 1px solid rgba(34,197,94,0.2); }
+
+    .cs-meta {
+      font-size: 0.76rem; color: #64748b;
+      font-family: 'Fira Code', monospace;
+    }
+
+    .cs-row-actions { display: flex; gap: 6px; justify-content: flex-end; }
+    .cs-ab {
+      width: 32px; height: 32px; border-radius: 8px; border: none;
+      background: rgba(255,255,255,0.04); color: #64748b;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; cursor: pointer; transition: all 0.15s;
+    }
+    .cs-ab:hover { background: rgba(255,255,255,0.08); color: #e2e8f0; }
+    .cs-ab.ab-edit:hover    { background: rgba(0,85,204,0.2); color: #60a5fa; }
+    .cs-ab.ab-dup:hover     { background: rgba(139,92,246,0.2); color: #a78bfa; }
+    .cs-ab.ab-delete:hover  { background: rgba(239,68,68,0.18); color: #f87171; }
+
+    /* ── EMPTY STATE ────────────────────────────── */
+    .cs-empty {
+      padding: 60px 20px; text-align: center;
+      background: rgba(255,255,255,0.02); border-radius: 14px;
+      border: 1px dashed rgba(255,255,255,0.08);
+    }
+    .cs-empty-icon {
+      width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 16px;
+      background: rgba(139,92,246,0.1); color: #a78bfa;
+      display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+    }
+    .cs-empty h3 { color: #e2e8f0; font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .cs-empty p  { color: #64748b; font-size: 0.85rem; margin-bottom: 20px; }
+
+    /* ── TEMPLATE LIBRARY ───────────────────────── */
+    .cs-library-title {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 28px 0 12px; color: #f8fafc; font-size: 0.95rem; font-weight: 700;
+    }
+    .cs-library-title .cs-lib-sub { font-size: 0.76rem; color: #64748b; font-weight: 500; }
+    .cs-library {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .cs-lib-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 11px; padding: 14px; cursor: pointer;
+      transition: all 0.15s; display: flex; align-items: flex-start; gap: 12px;
+    }
+    .cs-lib-card:hover { border-color: rgba(139,92,246,0.35); background: rgba(139,92,246,0.06); transform: translateY(-1px); }
+    .cs-lib-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0;
+    }
+    .cs-lib-body { flex: 1; min-width: 0; }
+    .cs-lib-name { color: #e2e8f0; font-size: 0.85rem; font-weight: 700; margin-bottom: 2px; }
+    .cs-lib-dest { color: #64748b; font-size: 0.72rem; }
+
+    /* ── MODAL (editor) ─────────────────────────── */
+    .cs-modal {
+      position: fixed; inset: 0; z-index: 9999;
+      display: none; align-items: center; justify-content: center;
+      padding: 24px; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px);
+    }
+    .cs-modal.open { display: flex; }
+    .cs-modal-box {
+      width: 100%; max-width: 820px; max-height: 90vh; overflow-y: auto;
+      background: #0b1220; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px; animation: csIn 0.22s ease;
+    }
+    @keyframes csIn { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .cs-modal-head {
+      padding: 22px 28px; border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .cs-modal-head-ic {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #7c3aed, #0055cc); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
+    }
+    .cs-modal-head h3 { color: #f8fafc; font-size: 1.05rem; font-weight: 800; }
+    .cs-modal-head p  { color: #64748b; font-size: 0.8rem; margin-top: 2px; }
+    .cs-modal-close {
+      margin-left: auto; width: 34px; height: 34px; border-radius: 8px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      color: #64748b; font-size: 0.9rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cs-modal-close:hover { background: rgba(239,68,68,0.12); color: #f87171; }
+
+    .cs-modal-body { padding: 24px 28px; display: flex; flex-direction: column; gap: 16px; }
+    .cs-field { display: flex; flex-direction: column; gap: 6px; }
+    .cs-field label {
+      color: #94a3b8; font-size: 0.8rem; font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .cs-field label small { color: #475569; font-weight: 400; }
+    .cs-field input[type="text"],
+    .cs-field select {
+      padding: 10px 12px; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 9px;
+      color: #e2e8f0; font-size: 0.88rem; font-family: inherit;
+      transition: border-color 0.15s;
+    }
+    .cs-field input:focus, .cs-field select:focus {
+      outline: none; border-color: #0055cc; background: rgba(0,85,204,0.06);
+    }
+    .cs-field-row { display: grid; grid-template-columns: 1fr 220px; gap: 14px; }
+
+    .cs-code-wrap {
+      position: relative; background: #020812;
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden;
+    }
+    .cs-code-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 14px; background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.72rem; color: #475569;
+      font-family: 'Fira Code', monospace; letter-spacing: 0.04em;
+    }
+    .cs-code-toolbar .cs-code-lang { text-transform: uppercase; }
+    .cs-code-toolbar .cs-code-chars { color: #334155; }
+    .cs-code {
+      width: 100%; min-height: 220px; padding: 14px 18px;
+      background: transparent; border: none; outline: none; resize: vertical;
+      color: #e2e8f0; font-family: 'Fira Code', monospace;
+      font-size: 0.82rem; line-height: 1.7; tab-size: 2; caret-color: #22c55e;
+    }
+    .cs-code::placeholder { color: #1e293b; }
+
+    .cs-toggle-field {
+      display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px; cursor: pointer; user-select: none;
+    }
+    .cs-toggle-field span { color: #e2e8f0; font-size: 0.88rem; font-weight: 600; }
+    .cs-toggle-field .cs-tg-hint { color: #64748b; font-size: 0.76rem; font-weight: 500; margin-left: auto; }
+
+    .cs-modal-foot {
+      padding: 16px 28px; border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .cs-modal-foot .left-hint {
+      font-size: 0.76rem; color: #475569; display: flex; align-items: center; gap: 6px;
+    }
+    .cs-modal-foot-actions { display: flex; gap: 8px; }
+
+    /* ── DEPLOY / INJECT BAR ────────────────────── */
+    .cs-deploy {
+      margin-top: 24px; padding: 18px 22px;
+      background: linear-gradient(135deg, rgba(34,197,94,0.08), rgba(0,85,204,0.06));
+      border: 1px solid rgba(34,197,94,0.2); border-radius: 14px;
+      display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    }
+    .cs-deploy-ic {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, #22c55e, #0055cc); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0;
+    }
+    .cs-deploy-text { flex: 1; min-width: 240px; }
+    .cs-deploy-text h4 { color: #f8fafc; font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+    .cs-deploy-text p  {
+      color: #94a3b8; font-size: 0.82rem; line-height: 1.55;
+    }
+    .cs-deploy-text code {
+      background: rgba(34,197,94,0.15); color: #4ade80;
+      padding: 2px 7px; border-radius: 5px;
+      font-family: 'Fira Code', monospace; font-size: 0.78rem;
+    }
+
+    /* ── DEPLOY DIALOG ──────────────────────────── */
+    #deploy-dialog {
+      position: fixed; inset: 0; z-index: 10000;
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+      background: rgba(0,0,0,0.75); backdrop-filter: blur(5px);
+    }
+    .dd-panel {
+      max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto;
+      background: #0b1220; border: 1px solid rgba(255,255,255,0.1); border-radius: 18px;
+      padding: 28px 32px; box-shadow: 0 30px 60px rgba(0,0,0,0.6); animation: csIn 0.22s ease;
+    }
+    .dd-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 22px; }
+    .dd-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, #0055cc, #22c55e); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;
+    }
+    .dd-head h3 { color: #f8fafc; font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
+    .dd-head p { color: #94a3b8; font-size: 0.85rem; line-height: 1.5; }
+    .dd-close {
+      margin-left: auto; width: 32px; height: 32px; border-radius: 8px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); color: #64748b;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .dd-close:hover { background: rgba(239,68,68,0.12); color: #f87171; }
+    .dd-steps { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 10px; }
+    .dd-steps li {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px; padding: 12px 16px; color: #cbd5e1; font-size: 0.86rem; line-height: 1.5;
+    }
+    .dd-num {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(0,85,204,0.2); color: #60a5fa; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; font-size: 0.78rem;
+    }
+    .dd-steps strong { color: #f8fafc; }
+    .dd-steps code {
+      background: rgba(0,85,204,0.15); color: #60a5fa; padding: 1px 7px;
+      border-radius: 5px; font-family: 'Fira Code', monospace; font-size: 0.8rem;
+    }
+    .dd-preview-label { color: #94a3b8; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; }
+    .dd-preview {
+      background: #020812; border: 1px solid rgba(255,255,255,0.06); border-radius: 10px;
+      padding: 14px 16px; font-family: 'Fira Code', monospace; font-size: 0.72rem; line-height: 1.55;
+      color: #94a3b8; max-height: 220px; overflow: auto; margin: 0 0 16px; white-space: pre; word-break: break-all;
+    }
+    .dd-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .dd-btn {
+      padding: 10px 16px; border-radius: 10px; font-size: 0.83rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #e2e8f0;
+    }
+    .dd-btn:hover { background: rgba(255,255,255,0.08); }
+    .dd-btn-primary { background: linear-gradient(135deg, #0055cc, #22c55e); border-color: transparent; color: #fff; }
+
+    /* ── AUTO-DEPLOY SETTINGS ───────────────────── */
+    .cs-deploy-settings {
+      margin-top: 12px; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; background: rgba(255,255,255,0.02); overflow: hidden;
+    }
+    .cs-ds-toggle {
+      padding: 14px 18px; display: flex; align-items: center; gap: 10px;
+      color: #cbd5e1; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      user-select: none; transition: background 0.15s;
+    }
+    .cs-ds-toggle:hover { background: rgba(255,255,255,0.03); }
+    .cs-ds-toggle i.fa-cog { color: #64748b; }
+    .cs-ds-status { margin-left: 10px; font-size: 0.78rem; font-weight: 500; }
+    .cs-ds-chevron {
+      margin-left: auto; color: #475569; font-size: 0.78rem;
+      transition: transform 0.2s;
+    }
+    .cs-ds-chevron.open { transform: rotate(180deg); }
+    .cs-ds-body {
+      padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 14px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .cs-ds-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cs-ds-help {
+      font-size: 0.78rem; color: #94a3b8; line-height: 1.55;
+      background: rgba(0,85,204,0.06); border: 1px solid rgba(0,85,204,0.15);
+      border-radius: 10px; padding: 10px 14px; margin: 0;
+    }
+    .cs-ds-help code {
+      background: rgba(0,85,204,0.15); color: #60a5fa; padding: 1px 6px;
+      border-radius: 5px; font-family: 'Fira Code', monospace; font-size: 0.74rem;
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 900px) {
+      .cs-stats { grid-template-columns: repeat(2, 1fr); }
+      .cs-list-head { display: none; }
+      .cs-row { grid-template-columns: 1fr; gap: 10px; padding: 16px; }
+      .cs-row-toggle { align-self: flex-start; }
+      .cs-row-actions { justify-content: flex-start; }
+      .cs-search { margin-left: 0; width: 100%; }
+      .cs-field-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <img src="../images/logo.png" alt="SNAP" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+    <span style="display:none;font-size:1.2rem;font-weight:800;color:#fff;">SNAP<span style="color:#22c55e;">.</span></span>
+    <span class="sidebar-label">Admin Panel</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+    <a href="blog-editor.html" class="nav-item"><i class="fas fa-pen-nib"></i><span>New Post</span></a>
+    <a href="blog-manager.html" class="nav-item"><i class="fas fa-list-ul"></i><span>All Posts</span></a>
+    <a href="leads.html" class="nav-item"><i class="fas fa-users"></i><span>Leads</span></a>
+    <a href="media.html" class="nav-item"><i class="fas fa-images"></i><span>Media</span></a>
+    <a href="site-settings.html" class="nav-item active"><i class="fas fa-code"></i><span>Code Snippets</span></a>
+    <div class="nav-divider"></div>
+    <a href="../index.html" class="nav-item" target="_blank"><i class="fas fa-external-link-alt"></i><span>View Site</span></a>
+    <a href="#" class="nav-item nav-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+  </nav>
+</aside>
+
+<div class="main-wrap">
+  <header class="topbar">
+    <button class="sidebar-toggle" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+    <div class="topbar-title"><i class="fas fa-code" style="color:#a78bfa;margin-right:8px;"></i>Code Snippets</div>
+    <div class="topbar-actions">
+      <div class="topbar-user"><i class="fas fa-user-circle"></i> Admin</div>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <!-- PAGE HEADER -->
+    <div class="cs-pageheader">
+      <h2><i class="fas fa-layer-group"></i> Manage Code Snippets</h2>
+      <div class="cs-ph-actions">
+        <button class="btn-secondary-cs" onclick="exportSnippets()"><i class="fas fa-download"></i> Export</button>
+        <label class="btn-secondary-cs" style="cursor:pointer;"><i class="fas fa-upload"></i> Import
+          <input type="file" id="import-file" accept=".json" hidden onchange="importSnippets(event)" />
+        </label>
+        <button class="btn-primary-cs" onclick="openEditor()"><i class="fas fa-plus"></i> Add New Snippet</button>
+      </div>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="cs-stats">
+      <div class="cs-stat">
+        <div class="cs-stat-icon" style="background:rgba(139,92,246,0.15);color:#a78bfa;"><i class="fas fa-layer-group"></i></div>
+        <div><div class="cs-stat-val" id="stat-total">0</div><div class="cs-stat-lbl">Total Snippets</div></div>
+      </div>
+      <div class="cs-stat">
+        <div class="cs-stat-icon" style="background:rgba(34,197,94,0.15);color:#22c55e;"><i class="fas fa-check-circle"></i></div>
+        <div><div class="cs-stat-val" id="stat-active">0</div><div class="cs-stat-lbl">Active</div></div>
+      </div>
+      <div class="cs-stat">
+        <div class="cs-stat-icon" style="background:rgba(100,116,139,0.15);color:#94a3b8;"><i class="fas fa-pause-circle"></i></div>
+        <div><div class="cs-stat-val" id="stat-inactive">0</div><div class="cs-stat-lbl">Inactive</div></div>
+      </div>
+      <div class="cs-stat">
+        <div class="cs-stat-icon" style="background:rgba(0,85,204,0.15);color:#60a5fa;"><i class="fas fa-clock"></i></div>
+        <div><div class="cs-stat-val" id="stat-saved" style="font-size:0.92rem;padding-top:4px;">Never</div><div class="cs-stat-lbl">Last Deployed</div></div>
+      </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="cs-filterbar">
+      <div class="cs-tabs" id="cs-tabs">
+        <button class="cs-tab active" data-filter="all">All <span class="tab-count" id="count-all">0</span></button>
+        <button class="cs-tab" data-filter="active">Active <span class="tab-count" id="count-active">0</span></button>
+        <button class="cs-tab" data-filter="head"><i class="fas fa-heading" style="font-size:0.7rem;"></i> Head <span class="tab-count" id="count-head">0</span></button>
+        <button class="cs-tab" data-filter="body"><i class="fas fa-play" style="font-size:0.7rem;"></i> Body <span class="tab-count" id="count-body">0</span></button>
+        <button class="cs-tab" data-filter="footer"><i class="fas fa-flag-checkered" style="font-size:0.7rem;"></i> Footer <span class="tab-count" id="count-footer">0</span></button>
+      </div>
+      <div class="cs-search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="cs-search" placeholder="Search snippets by name or description…" oninput="render()" />
+      </div>
+    </div>
+
+    <!-- SNIPPET LIST -->
+    <div id="cs-list-wrap">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- TEMPLATE LIBRARY -->
+    <div class="cs-library-title">
+      <span><i class="fas fa-bolt" style="color:#f59e0b;margin-right:8px;"></i>Template Library</span>
+      <span class="cs-lib-sub">Click any template to create a pre-filled snippet</span>
+    </div>
+    <div class="cs-library" id="cs-library">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- DEPLOY SECTION -->
+    <div class="cs-deploy">
+      <div class="cs-deploy-ic"><i class="fas fa-rocket"></i></div>
+      <div class="cs-deploy-text">
+        <h4>Deploy to Live Site</h4>
+        <p id="cs-deploy-desc">Click below to compile all active snippets into <code>inject.js</code>. Upload the file to <code>public_html/js/inject.js</code> on Hostinger — every page on your site will pick it up automatically.</p>
+      </div>
+      <button class="btn-primary-cs" onclick="deployInject()" style="padding:12px 22px;"><i class="fas fa-cloud-upload-alt"></i> <span id="cs-deploy-btn-text">Generate &amp; Download inject.js</span></button>
+    </div>
+
+    <!-- AUTO-DEPLOY SETTINGS (collapsible) -->
+    <div class="cs-deploy-settings">
+      <div class="cs-ds-toggle" onclick="toggleDeploySettings()">
+        <i class="fas fa-cog"></i> Auto-Deploy Settings
+        <span class="cs-ds-status" id="cs-ds-status">● Not configured</span>
+        <i class="fas fa-chevron-down cs-ds-chevron" id="cs-ds-chevron"></i>
+      </div>
+      <div class="cs-ds-body" id="cs-ds-body" style="display:none;">
+        <div class="cs-field">
+          <label>Endpoint URL <small>— path to deploy-inject.php on your server</small></label>
+          <input type="text" id="cs-ds-url" placeholder="deploy-inject.php" value="deploy-inject.php" />
+        </div>
+        <div class="cs-field">
+          <label>API Token <small>— must match <code style="background:rgba(255,255,255,0.05);padding:1px 5px;border-radius:4px;font-family:'Fira Code',monospace;font-size:0.72rem;">$validToken</code> in deploy-inject.php</small></label>
+          <input type="password" id="cs-ds-token" placeholder="Paste your token..." autocomplete="off" />
+        </div>
+        <div class="cs-ds-actions">
+          <button class="btn-secondary-cs" onclick="testDeployConnection()"><i class="fas fa-plug"></i> Test Connection</button>
+          <button class="btn-primary-cs" onclick="saveDeploySettings()"><i class="fas fa-save"></i> Save Settings</button>
+        </div>
+        <p class="cs-ds-help">
+          <strong>Once configured</strong>, clicking <strong>Deploy Live</strong> pushes snippets straight to <code>/js/inject.js</code> on your server — no download/upload step. If the endpoint is unreachable, it falls back to the old download flow automatically.
+        </p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="cs-modal" id="cs-modal">
+  <div class="cs-modal-box">
+    <div class="cs-modal-head">
+      <div class="cs-modal-head-ic"><i class="fas fa-code"></i></div>
+      <div>
+        <h3 id="modal-title">Add New Snippet</h3>
+        <p id="modal-sub">Insert tracking, analytics, or custom code on your site</p>
+      </div>
+      <button class="cs-modal-close" onclick="closeEditor()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="cs-modal-body">
+
+      <div class="cs-field">
+        <label>Snippet Name <small>— shown in the list</small></label>
+        <input type="text" id="f-name" placeholder="e.g. Google Analytics 4" />
+      </div>
+
+      <div class="cs-field">
+        <label>Description <small>— optional</small></label>
+        <input type="text" id="f-desc" placeholder="e.g. Main site traffic tracker" />
+      </div>
+
+      <div class="cs-field-row">
+        <div class="cs-field">
+          <label>Location <small>— where this runs on every page</small></label>
+          <select id="f-location">
+            <option value="head">&lt;head&gt; — Analytics, Pixel, SEO meta, CSS</option>
+            <option value="body">&lt;body&gt; start — GTM noscript, chat loaders</option>
+            <option value="footer">&lt;/body&gt; end — Chat widgets, JS, tracking</option>
+          </select>
+        </div>
+        <div class="cs-field">
+          <label>Priority <small>— lower runs first</small></label>
+          <input type="text" id="f-priority" value="10" inputmode="numeric" pattern="[0-9]*" />
+        </div>
+      </div>
+
+      <div class="cs-field">
+        <label>Code</label>
+        <div class="cs-code-wrap">
+          <div class="cs-code-toolbar">
+            <span class="cs-code-lang">HTML / JavaScript / CSS</span>
+            <span class="cs-code-chars" id="f-chars">0 characters</span>
+          </div>
+          <textarea class="cs-code" id="f-code" spellcheck="false"
+            placeholder="&lt;!-- Paste your analytics, pixel, or custom code here --&gt;
+&lt;script&gt;
+  // your code...
+&lt;/script&gt;"
+            oninput="document.getElementById('f-chars').textContent = this.value.length.toLocaleString() + ' characters'"></textarea>
+        </div>
+      </div>
+
+      <label class="cs-toggle-field" onclick="toggleField()">
+        <div class="cs-row-toggle on" id="f-active-toggle"></div>
+        <span>Active</span>
+        <span class="cs-tg-hint">Inactive snippets are saved but not included in inject.js</span>
+      </label>
+
+    </div>
+
+    <div class="cs-modal-foot">
+      <div class="left-hint"><i class="fas fa-shield-alt"></i> Changes are saved locally — click "Deploy" after saving to publish live.</div>
+      <div class="cs-modal-foot-actions">
+        <button class="btn-secondary-cs" onclick="closeEditor()">Cancel</button>
+        <button class="btn-primary-cs" onclick="saveSnippet()"><i class="fas fa-save"></i> Save Snippet</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="admin.js"></script>
+<script>
+requireAuth();
+
+/* ═══════════════════════════════════════════════════
+   STATE
+   ═══════════════════════════════════════════════════ */
+const STORAGE_KEY = 'snap_code_snippets';
+const LAST_DEPLOY = 'snap_code_saved';
+
+let snippets = [];
+let activeFilter = 'all';
+let editingId = null;
+let editingActive = true;
+
+/* ═══════════════════════════════════════════════════
+   TEMPLATE LIBRARY (one-click starting points)
+   ═══════════════════════════════════════════════════ */
+const TEMPLATES = [
+  { key:'ga4', name:'Google Analytics 4', desc:'Universal site traffic tracking', location:'head', icon:'fab fa-google', color:'#f59e0b', bg:'rgba(234,179,8,0.15)',
+    code:`<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"><\/script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+<\/script>` },
+  { key:'gtm-head', name:'Google Tag Manager — Head', desc:'GTM container script', location:'head', icon:'fas fa-tag', color:'#22c55e', bg:'rgba(34,197,94,0.15)',
+    code:`<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-XXXXXXX');<\/script>
+<!-- End Google Tag Manager -->` },
+  { key:'gtm-body', name:'Google Tag Manager — Body', desc:'GTM noscript (required)', location:'body', icon:'fas fa-tag', color:'#22c55e', bg:'rgba(34,197,94,0.15)',
+    code:`<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->` },
+  { key:'pixel', name:'Meta (Facebook) Pixel', desc:'FB/Instagram ad retargeting', location:'head', icon:'fab fa-facebook', color:'#3b82f6', bg:'rgba(59,130,246,0.15)',
+    code:`<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', 'XXXXXXXXXXXXXXX');
+fbq('track', 'PageView');
+<\/script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=XXXXXXXXXXXXXXX&ev=PageView&noscript=1"/></noscript>` },
+  { key:'tawkto', name:'Tawk.to Live Chat', desc:'Free live chat widget', location:'footer', icon:'fas fa-comments', color:'#a78bfa', bg:'rgba(139,92,246,0.15)',
+    code:`<!-- Tawk.to Live Chat -->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/YOUR_PROPERTY_ID/default';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+<\/script>` },
+  { key:'clarity', name:'Microsoft Clarity', desc:'Free heatmaps & session replay', location:'head', icon:'fas fa-chart-area', color:'#f97316', bg:'rgba(249,115,22,0.15)',
+    code:`<!-- Microsoft Clarity -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "XXXXXXXXXX");
+<\/script>` },
+  { key:'schema', name:'Organization Schema', desc:'JSON-LD for rich search results', location:'head', icon:'fas fa-sitemap', color:'#ec4899', bg:'rgba(236,72,153,0.15)',
+    code:`<!-- Organization Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "SNAP Growth Marketing",
+  "url": "https://snapgrowthmarketing.com",
+  "logo": "https://snapgrowthmarketing.com/images/uploads/snap-growth-marketing-logo-png.webp",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+91-73973-93219",
+    "contactType": "customer service"
+  }
+}
+<\/script>` },
+  { key:'gsc', name:'Google Search Console', desc:'Domain verification meta', location:'head', icon:'fas fa-search', color:'#eab308', bg:'rgba(234,179,8,0.15)',
+    code:`<!-- Google Search Console Verification -->
+<meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" />` },
+  { key:'hotjar', name:'Hotjar', desc:'Heatmaps & user recordings', location:'head', icon:'fas fa-fire', color:'#ef4444', bg:'rgba(239,68,68,0.15)',
+    code:`<!-- Hotjar Tracking Code -->
+<script>
+  (function(h,o,t,j,a,r){
+    h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+    h._hjSettings={hjid:XXXXXXX,hjsv:6};
+    a=o.getElementsByTagName('head')[0];
+    r=o.createElement('script');r.async=1;
+    r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+    a.appendChild(r);
+  })(window,document,'https://static.hotjar.com/c/hotjar-',".js?sv=");
+<\/script>` },
+  { key:'linkedin', name:'LinkedIn Insight Tag', desc:'B2B ad conversion tracking', location:'footer', icon:'fab fa-linkedin', color:'#0a66c2', bg:'rgba(10,102,194,0.15)',
+    code:`<!-- LinkedIn Insight Tag -->
+<script type="text/javascript">
+_linkedin_partner_id = "XXXXXXX";
+window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+<\/script>
+<script type="text/javascript">
+(function(l){if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
+window.lintrk.q=[]}var s = document.getElementsByTagName("script")[0];
+var b = document.createElement("script");b.type = "text/javascript";b.async = true;
+b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+s.parentNode.insertBefore(b, s);})(window.lintrk);
+<\/script>` },
+  { key:'custom-css', name:'Custom CSS', desc:'Site-wide style overrides', location:'head', icon:'fab fa-css3-alt', color:'#06b6d4', bg:'rgba(6,182,212,0.15)',
+    code:`<!-- Custom CSS -->
+<style>
+/* Your custom styles here */
+body { }
+.custom-class { }
+</style>` },
+  { key:'custom-js', name:'Custom JavaScript', desc:'Site-wide JS snippet', location:'footer', icon:'fab fa-js', color:'#facc15', bg:'rgba(250,204,21,0.15)',
+    code:`<!-- Custom JavaScript -->
+<script>
+  (function() {
+    // Your code here
+    console.log('Custom script loaded');
+  })();
+<\/script>` }
+];
+
+/* ═══════════════════════════════════════════════════
+   STORAGE + MIGRATION
+   ═══════════════════════════════════════════════════ */
+function uid(){ return 'snip_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+function load(){
+  try {
+    snippets = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  } catch(e) { snippets = []; }
+
+  // Migrate legacy "snap_code_head/body/footer" fields if present
+  const legacyKeys = [
+    { key:'snap_code_head',   loc:'head',   name:'Legacy Head Code'   },
+    { key:'snap_code_body',   loc:'body',   name:'Legacy Body Code'   },
+    { key:'snap_code_footer', loc:'footer', name:'Legacy Footer Code' }
+  ];
+  let migrated = false;
+  legacyKeys.forEach(l => {
+    const code = (localStorage.getItem(l.key) || '').trim();
+    if(code){
+      const enabledFlag = localStorage.getItem(l.key + '_enabled') !== 'false';
+      snippets.push({
+        id: uid(),
+        name: l.name,
+        desc: 'Migrated from previous version',
+        location: l.loc,
+        code: code,
+        priority: 10,
+        active: enabledFlag,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      });
+      localStorage.removeItem(l.key);
+      localStorage.removeItem(l.key + '_enabled');
+      migrated = true;
+    }
+  });
+  if(migrated) {
+    save();
+    showToast('✅ Migrated legacy code to new snippet format');
+  }
+}
+
+function save(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(snippets));
+}
+
+/* ═══════════════════════════════════════════════════
+   RENDER
+   ═══════════════════════════════════════════════════ */
+function render(){
+  const query = (document.getElementById('cs-search').value || '').toLowerCase().trim();
+
+  // Counts
+  document.getElementById('count-all').textContent = snippets.length;
+  document.getElementById('count-active').textContent = snippets.filter(s => s.active).length;
+  document.getElementById('count-head').textContent   = snippets.filter(s => s.location === 'head').length;
+  document.getElementById('count-body').textContent   = snippets.filter(s => s.location === 'body').length;
+  document.getElementById('count-footer').textContent = snippets.filter(s => s.location === 'footer').length;
+
+  // Stats
+  document.getElementById('stat-total').textContent    = snippets.length;
+  document.getElementById('stat-active').textContent   = snippets.filter(s => s.active).length;
+  document.getElementById('stat-inactive').textContent = snippets.filter(s => !s.active).length;
+  const ts = localStorage.getItem(LAST_DEPLOY);
+  document.getElementById('stat-saved').textContent = ts
+    ? new Date(ts).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})
+    : 'Never';
+
+  // Filter + search
+  let list = snippets.slice();
+  if(activeFilter === 'active')          list = list.filter(s => s.active);
+  else if(activeFilter === 'head')       list = list.filter(s => s.location === 'head');
+  else if(activeFilter === 'body')       list = list.filter(s => s.location === 'body');
+  else if(activeFilter === 'footer')     list = list.filter(s => s.location === 'footer');
+  if(query){
+    list = list.filter(s =>
+      (s.name||'').toLowerCase().includes(query) ||
+      (s.desc||'').toLowerCase().includes(query) ||
+      (s.code||'').toLowerCase().includes(query)
+    );
+  }
+  list.sort((a,b) => (a.priority||10) - (b.priority||10));
+
+  const wrap = document.getElementById('cs-list-wrap');
+  if(list.length === 0){
+    wrap.innerHTML = `
+      <div class="cs-empty">
+        <div class="cs-empty-icon"><i class="fas fa-layer-group"></i></div>
+        <h3>${snippets.length === 0 ? 'No snippets yet' : 'No snippets match your filter'}</h3>
+        <p>${snippets.length === 0 ? 'Add your first snippet or start from a template below.' : 'Try a different filter or clear the search.'}</p>
+        ${snippets.length === 0 ? '<button class="btn-primary-cs" onclick="openEditor()"><i class=\"fas fa-plus\"></i> Add your first snippet</button>' : ''}
+      </div>
+    `;
+  } else {
+    wrap.innerHTML = `
+      <div class="cs-list">
+        <div class="cs-list-head">
+          <div>Status</div>
+          <div>Name &amp; Description</div>
+          <div>Location</div>
+          <div>Priority</div>
+          <div style="text-align:right;">Actions</div>
+        </div>
+        ${list.map(s => `
+          <div class="cs-row" data-id="${s.id}">
+            <div class="cs-row-toggle ${s.active ? 'on' : ''}" onclick="toggleActive('${s.id}')"></div>
+            <div class="cs-row-info">
+              <h4>
+                ${escapeHtml(s.name || 'Untitled snippet')}
+                ${s.code && s.code.length ? `<span class="cs-row-tag">${(s.code.length/1024).toFixed(s.code.length>1024?1:0)}${s.code.length>1024?'KB':'B'}</span>` : ''}
+              </h4>
+              <p>${escapeHtml(s.desc || '— no description —')}</p>
+            </div>
+            <div>
+              <span class="loc-badge loc-${s.location}">
+                ${s.location === 'head' ? '&lt;head&gt;' : s.location === 'body' ? '&lt;body&gt;' : '&lt;/body&gt;'}
+              </span>
+            </div>
+            <div class="cs-meta">${s.priority || 10}</div>
+            <div class="cs-row-actions">
+              <button class="cs-ab ab-edit" title="Edit" onclick="openEditor('${s.id}')"><i class="fas fa-pen"></i></button>
+              <button class="cs-ab ab-dup" title="Duplicate" onclick="duplicateSnippet('${s.id}')"><i class="fas fa-copy"></i></button>
+              <button class="cs-ab ab-delete" title="Delete" onclick="deleteSnippet('${s.id}')"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  // Render template library
+  const lib = document.getElementById('cs-library');
+  lib.innerHTML = TEMPLATES.map(t => `
+    <div class="cs-lib-card" onclick="addFromTemplate('${t.key}')">
+      <div class="cs-lib-icon" style="background:${t.bg};color:${t.color};"><i class="${t.icon}"></i></div>
+      <div class="cs-lib-body">
+        <div class="cs-lib-name">${t.name}</div>
+        <div class="cs-lib-dest">→ ${t.location === 'head' ? '&lt;head&gt;' : t.location === 'body' ? '&lt;body&gt; start' : 'Footer'} · ${t.desc}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function escapeHtml(s){
+  return String(s||'').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+/* ═══════════════════════════════════════════════════
+   TAB FILTERS
+   ═══════════════════════════════════════════════════ */
+document.querySelectorAll('#cs-tabs .cs-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#cs-tabs .cs-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    render();
+  });
+});
+
+/* ═══════════════════════════════════════════════════
+   CRUD
+   ═══════════════════════════════════════════════════ */
+function toggleActive(id){
+  const s = snippets.find(x => x.id === id);
+  if(!s) return;
+  s.active = !s.active;
+  s.updatedAt = new Date().toISOString();
+  save(); render();
+  showToast(s.active ? '✅ Snippet enabled' : '⏸ Snippet disabled');
+}
+
+function duplicateSnippet(id){
+  const s = snippets.find(x => x.id === id);
+  if(!s) return;
+  const copy = { ...s,
+    id: uid(),
+    name: s.name + ' (Copy)',
+    active: false,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+  snippets.push(copy);
+  save(); render();
+  showToast('📄 Snippet duplicated (inactive)');
+}
+
+function deleteSnippet(id){
+  const s = snippets.find(x => x.id === id);
+  if(!s) return;
+  if(!confirm(`Delete snippet "${s.name}"?\n\nThis cannot be undone.`)) return;
+  snippets = snippets.filter(x => x.id !== id);
+  save(); render();
+  showToast('🗑 Snippet deleted');
+}
+
+/* ═══════════════════════════════════════════════════
+   EDITOR MODAL
+   ═══════════════════════════════════════════════════ */
+function openEditor(id){
+  editingId = id || null;
+  const s = id ? snippets.find(x => x.id === id) : null;
+
+  document.getElementById('modal-title').textContent = s ? 'Edit Snippet' : 'Add New Snippet';
+  document.getElementById('modal-sub').textContent = s
+    ? 'Update this snippet, then deploy to apply to your live site.'
+    : 'Insert tracking, analytics, or custom code on your site';
+
+  document.getElementById('f-name').value     = s ? s.name : '';
+  document.getElementById('f-desc').value     = s ? (s.desc || '') : '';
+  document.getElementById('f-location').value = s ? s.location : 'head';
+  document.getElementById('f-priority').value = s ? (s.priority || 10) : 10;
+  document.getElementById('f-code').value     = s ? s.code : '';
+  document.getElementById('f-chars').textContent = (s ? s.code.length : 0).toLocaleString() + ' characters';
+
+  editingActive = s ? s.active : true;
+  document.getElementById('f-active-toggle').classList.toggle('on', editingActive);
+
+  document.getElementById('cs-modal').classList.add('open');
+  setTimeout(() => document.getElementById('f-name').focus(), 50);
+}
+
+function closeEditor(){
+  document.getElementById('cs-modal').classList.remove('open');
+  editingId = null;
+}
+
+function toggleField(){
+  editingActive = !editingActive;
+  document.getElementById('f-active-toggle').classList.toggle('on', editingActive);
+}
+
+function saveSnippet(){
+  const name = document.getElementById('f-name').value.trim();
+  const desc = document.getElementById('f-desc').value.trim();
+  const location = document.getElementById('f-location').value;
+  const priority = parseInt(document.getElementById('f-priority').value, 10) || 10;
+  const code = document.getElementById('f-code').value;
+
+  if(!name){ showToast('⚠ Give your snippet a name', 'warn'); return; }
+  if(!code.trim()){ showToast('⚠ Snippet code is empty', 'warn'); return; }
+
+  if(editingId){
+    const s = snippets.find(x => x.id === editingId);
+    if(s){
+      s.name = name; s.desc = desc; s.location = location;
+      s.priority = priority; s.code = code; s.active = editingActive;
+      s.updatedAt = new Date().toISOString();
+    }
+  } else {
+    snippets.push({
+      id: uid(), name, desc, location, priority, code,
+      active: editingActive,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    });
+  }
+  save();
+  closeEditor();
+  render();
+  showToast(editingId ? '✅ Snippet updated' : '✅ Snippet created');
+}
+
+/* ═══════════════════════════════════════════════════
+   TEMPLATE LIBRARY → New Snippet
+   ═══════════════════════════════════════════════════ */
+function addFromTemplate(key){
+  const t = TEMPLATES.find(x => x.key === key);
+  if(!t) return;
+  editingId = null;
+  editingActive = true;
+
+  document.getElementById('modal-title').textContent = 'Add from Template';
+  document.getElementById('modal-sub').textContent = 'Replace placeholder IDs (like G-XXXXXXXXXX) with your own before saving.';
+
+  document.getElementById('f-name').value     = t.name;
+  document.getElementById('f-desc').value     = t.desc;
+  document.getElementById('f-location').value = t.location;
+  document.getElementById('f-priority').value = 10;
+  document.getElementById('f-code').value     = t.code;
+  document.getElementById('f-chars').textContent = t.code.length.toLocaleString() + ' characters';
+  document.getElementById('f-active-toggle').classList.add('on');
+
+  document.getElementById('cs-modal').classList.add('open');
+  setTimeout(() => document.getElementById('f-name').focus(), 50);
+}
+
+/* ═══════════════════════════════════════════════════
+   DEPLOY → Build inject.js
+   ═══════════════════════════════════════════════════ */
+function buildInjectJs(){
+  const active = snippets.filter(s => s.active)
+    .sort((a,b) => (a.priority||10) - (b.priority||10));
+
+  const byLoc = { head: [], body: [], footer: [] };
+  active.forEach(s => {
+    if(byLoc[s.location]) byLoc[s.location].push(s);
+  });
+
+  const banner = `/**
+ * SNAP Growth Marketing — inject.js
+ * Auto-generated by Admin Code Snippets
+ * Generated: ${new Date().toLocaleString('en-IN')}
+ * Active snippets: ${active.length} (Head: ${byLoc.head.length}, Body: ${byLoc.body.length}, Footer: ${byLoc.footer.length})
+ * Upload to: public_html/js/inject.js (overwrite the existing file)
+ */
+`;
+
+  const runFn = `(function(){
+  function run(code, where){
+    try{
+      var frag = document.createRange().createContextualFragment(code);
+      if(where === 'head')       document.head.appendChild(frag);
+      else if(where === 'body')  document.body.insertBefore(frag, document.body.firstChild);
+      else                       document.body.appendChild(frag);
+    }catch(e){ console.warn('[inject.js]', where, e); }
+  }
+`;
+
+  const buildBlock = (arr, where) => arr.map(s =>
+    `  // ── ${s.name}${s.desc ? ' — ' + s.desc : ''} (priority ${s.priority||10})\n` +
+    `  run(${JSON.stringify(s.code)}, '${where}');`
+  ).join('\n');
+
+  let out = banner + runFn;
+  if(byLoc.head.length)   out += '\n  // === HEAD ===\n' + buildBlock(byLoc.head, 'head') + '\n';
+  if(byLoc.body.length)   out += '\n  document.addEventListener(\'DOMContentLoaded\', function(){\n' + buildBlock(byLoc.body, 'body') + '\n  });\n';
+  if(byLoc.footer.length) out += '\n  window.addEventListener(\'load\', function(){\n' + buildBlock(byLoc.footer, 'footer') + '\n  });\n';
+  out += '})();\n';
+  return out;
+}
+
+/* ═══════════════════════════════════════════════════
+   AUTO-DEPLOY SETTINGS (config in localStorage)
+   ═══════════════════════════════════════════════════ */
+const DEPLOY_URL_KEY   = 'snap_deploy_url';
+const DEPLOY_TOKEN_KEY = 'snap_deploy_token';
+
+function getDeployConfig(){
+  return {
+    url:   localStorage.getItem(DEPLOY_URL_KEY)   || 'deploy-inject.php',
+    token: localStorage.getItem(DEPLOY_TOKEN_KEY) || ''
+  };
+}
+
+function loadDeploySettings(){
+  const cfg = getDeployConfig();
+  const urlEl = document.getElementById('cs-ds-url');
+  const tokEl = document.getElementById('cs-ds-token');
+  if(urlEl) urlEl.value = cfg.url;
+  if(tokEl) tokEl.value = cfg.token;
+  updateDeployStatus();
+}
+
+function saveDeploySettings(){
+  const url   = (document.getElementById('cs-ds-url').value || '').trim() || 'deploy-inject.php';
+  const token = (document.getElementById('cs-ds-token').value || '').trim();
+  localStorage.setItem(DEPLOY_URL_KEY,   url);
+  localStorage.setItem(DEPLOY_TOKEN_KEY, token);
+  updateDeployStatus();
+  showToast(token ? '✅ Auto-deploy enabled' : '✅ Settings saved (manual mode — token empty)');
+}
+
+function updateDeployStatus(){
+  const cfg    = getDeployConfig();
+  const stEl   = document.getElementById('cs-ds-status');
+  const btnEl  = document.getElementById('cs-deploy-btn-text');
+  const descEl = document.getElementById('cs-deploy-desc');
+  if(!stEl || !btnEl || !descEl) return;
+  if(cfg.token){
+    stEl.innerHTML  = '<span style="color:#22c55e">● Auto-deploy ON</span>';
+    btnEl.textContent = 'Deploy Live';
+    descEl.innerHTML = 'Push all active snippets directly to your server — no download/upload needed. Every page on your site will pick them up automatically.';
+  } else {
+    stEl.innerHTML  = '<span style="color:#f59e0b">● Not configured (manual download mode)</span>';
+    btnEl.textContent = 'Generate & Download inject.js';
+    descEl.innerHTML = 'Click below to compile active snippets into <code>inject.js</code>. Upload the file to <code>public_html/js/inject.js</code> on Hostinger — <strong>or configure Auto-Deploy below to skip the upload step entirely.</strong>';
+  }
+}
+
+function toggleDeploySettings(){
+  const body = document.getElementById('cs-ds-body');
+  const chev = document.getElementById('cs-ds-chevron');
+  if(!body) return;
+  const opening = body.style.display === 'none' || body.style.display === '';
+  body.style.display = opening ? 'block' : 'none';
+  chev.classList.toggle('open', opening);
+}
+
+async function testDeployConnection(){
+  const url   = (document.getElementById('cs-ds-url').value || '').trim() || 'deploy-inject.php';
+  const token = (document.getElementById('cs-ds-token').value || '').trim();
+  if(!token){ showToast('⚠ Enter your API token first', 'warn'); return; }
+
+  // Minimal valid payload — passes the banner sanity check on server
+  const probeJs = `/**\n * SNAP Growth Marketing — inject.js (connection test)\n * Generated: ${new Date().toISOString()}\n */\n(function(){})();\n`;
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Snap-Token': token
+      },
+      body: JSON.stringify({ inject_js: probeJs })
+    });
+    let data = {};
+    try { data = await res.json(); } catch(e){}
+    if(res.ok && data.success){
+      showToast('✅ Connection OK — server wrote ' + data.bytes + ' bytes to ' + (data.path || '/js/inject.js'));
+    } else {
+      showToast('❌ ' + (data.error || ('HTTP ' + res.status)), 'error');
+    }
+  } catch(e){
+    showToast('❌ Network error: ' + e.message + ' — is deploy-inject.php uploaded?', 'error');
+  }
+}
+
+async function deployInject(){
+  const active = snippets.filter(s => s.active);
+  if(active.length === 0){
+    showToast('⚠ No active snippets to deploy — enable at least one first', 'warn');
+    return;
+  }
+  const js  = buildInjectJs();
+  const cfg = getDeployConfig();
+
+  // ── API PATH (auto-deploy) ────────────────────────────
+  if(cfg.token){
+    try {
+      const res = await fetch(cfg.url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Snap-Token': cfg.token
+        },
+        body: JSON.stringify({ inject_js: js })
+      });
+      let data = {};
+      try { data = await res.json(); } catch(e){}
+      if(res.ok && data.success){
+        localStorage.setItem(LAST_DEPLOY, new Date().toISOString());
+        render();
+        showToast('🚀 Deployed ' + data.bytes + ' bytes — live on your site. Hard-refresh (Ctrl+F5) to verify.');
+        return;
+      }
+      showToast('⚠ Auto-deploy failed: ' + (data.error || ('HTTP ' + res.status)) + ' — falling back to download', 'warn');
+    } catch(e){
+      showToast('⚠ Auto-deploy unreachable (' + e.message + ') — falling back to download', 'warn');
+    }
+  }
+
+  // ── FALLBACK PATH (download only) ─────────────────────
+  localStorage.setItem(LAST_DEPLOY, new Date().toISOString());
+  render();
+  triggerDownload(js, 'inject.js');
+  copyToClipboard(js);
+  showDeployDialog(js, active.length);
+  if(!cfg.token){
+    showToast('✅ inject.js downloaded — upload to /js/inject.js on Hostinger. Tip: configure Auto-Deploy Settings to skip this step.');
+  }
+}
+
+function triggerDownload(text, filename){
+  const blob = new Blob([text], { type: 'application/javascript' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+}
+
+function copyToClipboard(text){
+  if(!navigator.clipboard) return;
+  navigator.clipboard.writeText(text).catch(() => {});
+}
+
+function showDeployDialog(js, activeCount){
+  const old = document.getElementById('deploy-dialog');
+  if(old) old.remove();
+
+  const wrap = document.createElement('div');
+  wrap.id = 'deploy-dialog';
+  wrap.innerHTML = `
+    <div class="dd-panel">
+      <div class="dd-head">
+        <div class="dd-icon"><i class="fas fa-rocket"></i></div>
+        <div>
+          <h3>Ready to go live!</h3>
+          <p>${activeCount} active snippet${activeCount > 1 ? 's' : ''} compiled into <code style="background:rgba(34,197,94,0.15);color:#4ade80;padding:1px 7px;border-radius:5px;font-family:'Fira Code',monospace;">inject.js</code>. Upload it to your server and every page picks it up.</p>
+        </div>
+        <button class="dd-close" onclick="document.getElementById('deploy-dialog').remove()"><i class="fas fa-times"></i></button>
+      </div>
+
+      <ol class="dd-steps">
+        <li><span class="dd-num">1</span><div><strong>File downloaded:</strong> <code>inject.js</code> (also copied to your clipboard)</div></li>
+        <li><span class="dd-num">2</span><div>Open <strong>Hostinger → File Manager</strong> → <code>public_html</code> → <code>js</code></div></li>
+        <li><span class="dd-num">3</span><div><strong>Upload &amp; overwrite</strong> the existing <code>js/inject.js</code></div></li>
+        <li><span class="dd-num">4</span><div><strong>Visit your site</strong> in a new tab — view page source to confirm your tags are live.</div></li>
+      </ol>
+
+      <div class="dd-preview-label">Preview of generated inject.js:</div>
+      <pre class="dd-preview">${escapeHtml(js)}</pre>
+
+      <div class="dd-actions">
+        <button class="dd-btn dd-btn-primary" id="dd-redownload"><i class="fas fa-download"></i> Download again</button>
+        <button class="dd-btn" id="dd-copy"><i class="fas fa-copy"></i> Copy to clipboard</button>
+        <button class="dd-btn" onclick="document.getElementById('deploy-dialog').remove()"><i class="fas fa-times"></i> Close</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(wrap);
+
+  document.getElementById('dd-redownload').onclick = () => triggerDownload(js, 'inject.js');
+  document.getElementById('dd-copy').onclick = (e) => {
+    navigator.clipboard.writeText(js);
+    e.currentTarget.innerHTML = '<i class="fas fa-check"></i> Copied!';
+  };
+  wrap.addEventListener('click', (e) => {
+    if(e.target === wrap) wrap.remove();
+  });
+}
+
+/* ═══════════════════════════════════════════════════
+   EXPORT / IMPORT
+   ═══════════════════════════════════════════════════ */
+function exportSnippets(){
+  const data = JSON.stringify({
+    exportedAt: new Date().toISOString(),
+    snippets: snippets
+  }, null, 2);
+  triggerDownload(data, 'snap-snippets-' + new Date().toISOString().slice(0,10) + '.json');
+  showToast('📦 Snippets exported');
+}
+
+function importSnippets(ev){
+  const file = ev.target.files[0];
+  if(!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      const arr = Array.isArray(d) ? d : d.snippets || [];
+      if(!Array.isArray(arr)) throw new Error('Invalid format');
+
+      if(!confirm('Import ' + arr.length + ' snippets?\n\nThis will add them to your existing list.')) return;
+
+      arr.forEach(s => {
+        snippets.push({
+          id: uid(),
+          name: s.name || 'Imported',
+          desc: s.desc || '',
+          location: ['head','body','footer'].includes(s.location) ? s.location : 'head',
+          priority: parseInt(s.priority,10) || 10,
+          code: s.code || '',
+          active: s.active !== false,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        });
+      });
+      save(); render();
+      showToast('✅ Imported ' + arr.length + ' snippets');
+    } catch(e) {
+      showToast('❌ Invalid JSON file', 'error');
+    }
+    ev.target.value = '';
+  };
+  r.readAsText(file);
+}
+
+/* ═══════════════════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════════════════ */
+function showToast(msg, type = 'success'){
+  const t = document.getElementById('toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.className = `toast toast-${type} show`;
+  setTimeout(() => t.className = 'toast', 3200);
+}
+
+document.getElementById('logout-btn').addEventListener('click', () => {
+  sessionStorage.removeItem('snap_admin');
+  window.location.href = 'index.html';
+});
+document.getElementById('sidebar-toggle').addEventListener('click', () =>
+  document.getElementById('sidebar').classList.toggle('collapsed')
+);
+
+// Tab key inside code editor = 2 spaces
+document.getElementById('f-code').addEventListener('keydown', e => {
+  if(e.key === 'Tab'){
+    e.preventDefault();
+    const ta = e.target, s = ta.selectionStart, end = ta.selectionEnd;
+    ta.value = ta.value.substring(0,s) + '  ' + ta.value.substring(end);
+    ta.selectionStart = ta.selectionEnd = s + 2;
+  }
+});
+
+// Close modal on Esc
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    document.getElementById('cs-modal').classList.remove('open');
+    const dd = document.getElementById('deploy-dialog');
+    if(dd) dd.remove();
+  }
+});
+
+// Close modal on backdrop click
+document.getElementById('cs-modal').addEventListener('click', e => {
+  if(e.target.id === 'cs-modal') closeEditor();
+});
+
+load();
+render();
+loadDeploySettings();
+</script>
+</body>
+</html>

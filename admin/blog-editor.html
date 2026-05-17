@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Editor | SNAP Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <img src="../images/logo.png" alt="SNAP" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+      <span style="display:none;font-size:1.2rem;font-weight:800;color:#fff;">SNAP<span style="color:#22c55e;">.</span></span>
+      <span class="sidebar-label">Admin Panel</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+      <a href="blog-editor.html" class="nav-item active"><i class="fas fa-pen-nib"></i><span>New Post</span></a>
+      <a href="blog-manager.html" class="nav-item"><i class="fas fa-list-ul"></i><span>All Posts</span></a>
+      <a href="leads.html" class="nav-item"><i class="fas fa-users"></i><span>Leads</span></a>
+      <a href="media.html" class="nav-item"><i class="fas fa-images"></i><span>Media</span></a>
+      <div class="nav-divider"></div>
+      <a href="../index.html" class="nav-item" target="_blank"><i class="fas fa-external-link-alt"></i><span>View Site</span></a>
+      <a href="../blog.html" class="nav-item" target="_blank"><i class="fas fa-rss"></i><span>View Blog</span></a>
+      <div class="nav-divider"></div>
+      <a href="#" class="nav-item nav-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title" id="page-title">New Blog Post</div>
+      <div class="topbar-actions">
+        <button class="btn-outline-admin" id="btn-preview"><i class="fas fa-eye"></i> Preview</button>
+        <button class="btn-outline-admin" id="btn-draft"><i class="fas fa-save"></i> Save Draft</button>
+        <button class="btn-publish" id="btn-publish"><i class="fas fa-rocket"></i> Publish</button>
+      </div>
+    </header>
+
+    <main class="content editor-layout">
+
+      <!-- LEFT: EDITOR -->
+      <div class="editor-main">
+
+        <!-- TEMPLATE PICKER -->
+        <div class="template-bar" id="template-bar">
+          <span class="tbar-label"><i class="fas fa-magic"></i> Start with a template:</span>
+          <button class="tpl-btn active" data-tpl="blank"><i class="fas fa-file"></i> Blank</button>
+          <button class="tpl-btn" data-tpl="howto"><i class="fas fa-list-ol"></i> How-To Guide</button>
+          <button class="tpl-btn" data-tpl="casestudy"><i class="fas fa-chart-line"></i> Case Study</button>
+          <button class="tpl-btn" data-tpl="tips"><i class="fas fa-lightbulb"></i> Tips List</button>
+          <button class="tpl-btn" data-tpl="news"><i class="fas fa-bullhorn"></i> Announcement</button>
+          <button class="tpl-btn" data-tpl="seo"><i class="fas fa-search"></i> SEO Article</button>
+        </div>
+
+        <!-- TITLE -->
+        <div class="editor-card">
+          <input type="text" id="post-title" class="post-title-input" placeholder="Enter your blog post title here..." />
+          <div class="slug-row">
+            <span>Slug:</span>
+            <input type="text" id="post-slug" class="slug-input" placeholder="your-post-slug" />
+            <button class="slug-gen" id="slug-gen" title="Auto-generate slug"><i class="fas fa-magic"></i></button>
+          </div>
+        </div>
+
+        <!-- RICH TEXT EDITOR -->
+        <div class="editor-card editor-content-card">
+          <div class="rich-toolbar">
+            <div class="toolbar-group">
+              <button class="tb-btn" onclick="fmt('bold')" title="Bold"><i class="fas fa-bold"></i></button>
+              <button class="tb-btn" onclick="fmt('italic')" title="Italic"><i class="fas fa-italic"></i></button>
+              <button class="tb-btn" onclick="fmt('underline')" title="Underline"><i class="fas fa-underline"></i></button>
+              <button class="tb-btn" onclick="fmt('strikeThrough')" title="Strike"><i class="fas fa-strikethrough"></i></button>
+            </div>
+            <div class="toolbar-sep"></div>
+            <div class="toolbar-group">
+              <select class="tb-select" onchange="fmtBlock(this.value);this.value=''" title="Heading">
+                <option value="">Format</option>
+                <option value="h2">Heading 2</option>
+                <option value="h3">Heading 3</option>
+                <option value="h4">Heading 4</option>
+                <option value="p">Paragraph</option>
+                <option value="blockquote">Blockquote</option>
+                <option value="pre">Code Block</option>
+              </select>
+            </div>
+            <div class="toolbar-sep"></div>
+            <div class="toolbar-group">
+              <button class="tb-btn" onclick="fmt('insertUnorderedList')" title="Bullet List"><i class="fas fa-list-ul"></i></button>
+              <button class="tb-btn" onclick="fmt('insertOrderedList')" title="Number List"><i class="fas fa-list-ol"></i></button>
+              <button class="tb-btn" onclick="insertDivider()" title="Horizontal Rule"><i class="fas fa-minus"></i></button>
+            </div>
+            <div class="toolbar-sep"></div>
+            <div class="toolbar-group">
+              <button class="tb-btn" onclick="fmt('justifyLeft')" title="Align Left"><i class="fas fa-align-left"></i></button>
+              <button class="tb-btn" onclick="fmt('justifyCenter')" title="Center"><i class="fas fa-align-center"></i></button>
+              <button class="tb-btn" onclick="fmt('justifyRight')" title="Align Right"><i class="fas fa-align-right"></i></button>
+            </div>
+            <div class="toolbar-sep"></div>
+            <div class="toolbar-group">
+              <button class="tb-btn" onclick="insertLink()" title="Insert Link"><i class="fas fa-link"></i></button>
+              <button class="tb-btn" onclick="insertImage()" title="Insert Image"><i class="fas fa-image"></i></button>
+              <button class="tb-btn" onclick="insertCallout()" title="Callout Box"><i class="fas fa-quote-right"></i></button>
+              <button class="tb-btn" onclick="insertTable()" title="Insert Table"><i class="fas fa-table"></i></button>
+            </div>
+            <div class="toolbar-sep"></div>
+            <div class="toolbar-group">
+              <button class="tb-btn" onclick="fmt('undo')" title="Undo"><i class="fas fa-undo"></i></button>
+              <button class="tb-btn" onclick="fmt('redo')" title="Redo"><i class="fas fa-redo"></i></button>
+            </div>
+          </div>
+          <div class="rich-editor" id="rich-editor" contenteditable="true" spellcheck="true">
+          </div>
+        </div>
+
+        <!-- EXCERPT -->
+        <div class="editor-card">
+          <label class="editor-label"><i class="fas fa-align-left"></i> Post Excerpt <small>(short summary shown in blog listing)</small></label>
+          <textarea id="post-excerpt" class="editor-textarea" rows="3" placeholder="Write a compelling 1-2 sentence summary of this post..."></textarea>
+          <div class="char-count" id="excerpt-count">0 / 160 characters</div>
+        </div>
+
+        <!-- SEO -->
+        <div class="editor-card">
+          <div class="section-toggle" onclick="toggleSection('seo-body')">
+            <span><i class="fas fa-search"></i> SEO Settings</span><i class="fas fa-chevron-down toggle-arrow" id="seo-arrow"></i>
+          </div>
+          <div id="seo-body" class="section-body">
+            <div class="form-row-2">
+              <div class="form-group-inline">
+                <label class="editor-label">SEO Title <small>(60 chars max)</small></label>
+                <input type="text" id="seo-title" class="editor-input" placeholder="SEO optimized page title..." maxlength="60" />
+                <div class="char-count" id="seo-title-count">0 / 60</div>
+              </div>
+              <div class="form-group-inline">
+                <label class="editor-label">Focus Keyword</label>
+                <input type="text" id="focus-kw" class="editor-input" placeholder="Main keyword to rank for..." />
+              </div>
+            </div>
+            <label class="editor-label">Meta Description <small>(160 chars max)</small></label>
+            <textarea id="seo-desc" class="editor-textarea" rows="2" placeholder="Search engine description..." maxlength="160"></textarea>
+            <div class="char-count" id="seo-desc-count">0 / 160</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: SETTINGS SIDEBAR -->
+      <div class="editor-sidebar">
+
+        <!-- STATUS & ACTIONS -->
+        <div class="editor-card">
+          <label class="editor-label"><i class="fas fa-flag"></i> Status</label>
+          <select id="post-status" class="editor-select">
+            <option value="draft">Draft</option>
+            <option value="published">Published</option>
+          </select>
+          <label class="editor-label" style="margin-top:16px;display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="post-featured" style="width:16px;height:16px;accent-color:#0055cc;" />
+            <span><i class="fas fa-star" style="color:#eab308"></i> Featured Post</span>
+          </label>
+        </div>
+
+        <!-- CATEGORY & TAGS -->
+        <div class="editor-card">
+          <label class="editor-label"><i class="fas fa-folder"></i> Category</label>
+          <select id="post-category" class="editor-select">
+            <option value="Web Design">Web Design</option>
+            <option value="SEO Tips">SEO Tips</option>
+            <option value="Digital Marketing">Digital Marketing</option>
+            <option value="Social Media">Social Media</option>
+            <option value="Ecommerce">Ecommerce</option>
+            <option value="Business Growth">Business Growth</option>
+            <option value="Case Study">Case Study</option>
+            <option value="Company News">Company News</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Branding">Branding</option>
+          </select>
+          <label class="editor-label" style="margin-top:16px;"><i class="fas fa-tags"></i> Tags <small>(comma separated)</small></label>
+          <input type="text" id="post-tags" class="editor-input" placeholder="seo, marketing, tips" />
+        </div>
+
+        <!-- FEATURED IMAGE -->
+        <div class="editor-card">
+          <label class="editor-label"><i class="fas fa-image"></i> Featured Image</label>
+          <div class="img-preview-wrap" id="img-preview-wrap">
+            <img id="img-preview" src="" alt="" style="display:none;" />
+            <div class="img-placeholder" id="img-placeholder"><i class="fas fa-cloud-upload-alt"></i><span>Paste image URL below</span></div>
+          </div>
+          <input type="url" id="post-image" class="editor-input" style="margin-top:10px;" placeholder="https://example.com/image.jpg" />
+        </div>
+
+        <!-- AUTHOR -->
+        <div class="editor-card">
+          <label class="editor-label"><i class="fas fa-user"></i> Author</label>
+          <input type="text" id="post-author" class="editor-input" placeholder="Author name" value="Subash" />
+          <label class="editor-label" style="margin-top:12px;"><i class="fas fa-clock"></i> Read Time (mins)</label>
+          <input type="number" id="post-read-time" class="editor-input" placeholder="5" min="1" max="60" value="5" />
+        </div>
+
+        <!-- POST DATE -->
+        <div class="editor-card">
+          <label class="editor-label"><i class="fas fa-calendar-alt"></i> Publish Date</label>
+          <input type="date" id="post-date" class="editor-input" />
+        </div>
+
+        <!-- WORD COUNT -->
+        <div class="editor-card">
+          <div class="wc-grid">
+            <div class="wc-item"><div id="wc-words">0</div><span>Words</span></div>
+            <div class="wc-item"><div id="wc-chars">0</div><span>Chars</span></div>
+            <div class="wc-item"><div id="wc-paras">0</div><span>Paragraphs</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- PREVIEW MODAL -->
+  <div class="modal-overlay" id="preview-modal">
+    <div class="modal-box preview-modal-box">
+      <div class="modal-header">
+        <h3><i class="fas fa-eye"></i> Post Preview</h3>
+        <button class="modal-close" onclick="closePreview()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="preview-body" id="preview-body"></div>
+    </div>
+  </div>
+
+  <!-- SAVE SUCCESS TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="admin.js"></script>
+  <script>
+    requireAuth();
+
+    // Init date
+    document.getElementById('post-date').value = new Date().toISOString().split('T')[0];
+
+    // Load post if editing
+    const params = new URLSearchParams(location.search);
+    const editId = params.get('id');
+    const tplParam = params.get('template');
+    let currentPostId = editId || null;
+
+    if(editId){
+      const posts = getPosts();
+      const p = posts.find(x=>x.id===editId);
+      if(p){
+        document.getElementById('page-title').textContent = 'Edit Post';
+        document.getElementById('post-title').value = p.title||'';
+        document.getElementById('post-slug').value = p.slug||'';
+        document.getElementById('post-excerpt').value = p.excerpt||'';
+        document.getElementById('post-status').value = p.status||'draft';
+        document.getElementById('post-featured').checked = !!p.featured;
+        document.getElementById('post-category').value = p.category||'Web Design';
+        document.getElementById('post-tags').value = (p.tags||[]).join(', ');
+        document.getElementById('post-image').value = p.image||'';
+        document.getElementById('post-author').value = p.author||'Subash';
+        document.getElementById('post-read-time').value = p.readTime||5;
+        document.getElementById('post-date').value = p.date||'';
+        document.getElementById('seo-title').value = p.seoTitle||'';
+        document.getElementById('seo-desc').value = p.seoDesc||'';
+        document.getElementById('focus-kw').value = p.focusKw||'';
+        document.getElementById('rich-editor').innerHTML = p.content||'';
+        updatePreviewImg();
+        updateWordCount();
+      }
+    } else if(tplParam) {
+      applyTemplate(tplParam);
+    }
+
+    // TEMPLATES
+    const TEMPLATES = {
+      blank: { title:'', content:'<p>Start writing your post...</p>' },
+      howto:{
+        title:'How to [Topic]: A Step-by-Step Guide',
+        content:`<h2>Introduction</h2>
+<p>Are you struggling with [topic]? In this comprehensive guide, we'll walk you through everything you need to know to [outcome]. By the end of this post, you'll be able to [benefit].</p>
+<h2>What You'll Need</h2>
+<ul>
+  <li>Requirement 1</li>
+  <li>Requirement 2</li>
+  <li>Requirement 3</li>
+</ul>
+<h2>Step 1: Getting Started</h2>
+<p>The first step is to... Explain clearly what they need to do. Include any tips or warnings here.</p>
+<h2>Step 2: [Next Action]</h2>
+<p>Now that you've completed Step 1, it's time to... Give detailed instructions with examples.</p>
+<h2>Step 3: [Final Step]</h2>
+<p>You're almost there! In this final step, you'll... Explain how to complete and verify the result.</p>
+<h2>Common Mistakes to Avoid</h2>
+<ul>
+  <li><strong>Mistake 1:</strong> Explanation of why this is a mistake and how to avoid it.</li>
+  <li><strong>Mistake 2:</strong> Another common error to watch out for.</li>
+</ul>
+<h2>Conclusion</h2>
+<p>Congratulations! You've successfully completed [task]. By following these steps, you can now [benefit]. If you have any questions, feel free to <a href="#">contact us</a> or leave a comment below.</p>
+<p><strong>Ready to take the next step?</strong> <a href="#">Contact SNAP Growth Marketing</a> today for a free consultation!</p>`
+      },
+      casestudy:{
+        title:'How [Client] Achieved [Result] With SNAP Growth Marketing',
+        content:`<h2>Client Overview</h2>
+<p><strong>Client:</strong> [Client Name]<br/><strong>Industry:</strong> [Industry]<br/><strong>Location:</strong> [Location]<br/><strong>Project Duration:</strong> [X months]</p>
+<h2>The Challenge</h2>
+<p>When [Client Name] first approached us, they were facing several significant challenges:</p>
+<ul>
+  <li>Challenge 1: Low website traffic (only 200 visitors/month)</li>
+  <li>Challenge 2: High bounce rate (78%) and poor conversion rates</li>
+  <li>Challenge 3: No social media presence or digital marketing strategy</li>
+</ul>
+<h2>Our Strategy</h2>
+<p>After a thorough audit of their digital presence, we developed a comprehensive growth strategy that included:</p>
+<ol>
+  <li><strong>Website Redesign</strong> — Complete UI/UX overhaul with conversion-focused design</li>
+  <li><strong>SEO Optimization</strong> — Keyword research, on-page SEO, and link building campaign</li>
+  <li><strong>Social Media Marketing</strong> — Instagram and LinkedIn content strategy with paid ads</li>
+</ol>
+<h2>Implementation</h2>
+<p>We began by redesigning their website from the ground up. The new site featured a clean, professional design with clear CTAs, fast load times, and mobile-first responsiveness.</p>
+<h2>The Results</h2>
+<p>After 3 months of working together, here's what we achieved:</p>
+<ul>
+  <li>📈 <strong>340% increase</strong> in organic website traffic</li>
+  <li>💰 <strong>₹8.4 Lakhs</strong> in new revenue generated</li>
+  <li>📉 Bounce rate reduced from <strong>78% to 34%</strong></li>
+  <li>🎯 <strong>25 qualified leads per week</strong> from digital channels</li>
+</ul>
+<h2>Client Testimonial</h2>
+<blockquote>"Working with SNAP Growth Marketing was the best investment we made. The results exceeded our expectations. — [Client Name], [Title]"</blockquote>
+<h2>Ready for Similar Results?</h2>
+<p>Want to achieve the same kind of growth for your business? <a href="../contact.html">Book a free consultation</a> with our team today!</p>`
+      },
+      tips:{
+        title:'[Number] [Topic] Tips to [Benefit] in [Year]',
+        content:`<h2>Introduction</h2>
+<p>Looking for proven ways to [achieve goal]? You've come to the right place. In this post, we're sharing [X] actionable [topic] tips that can help your business [benefit] in [year].</p>
+<h2>1. [First Tip Title]</h2>
+<p>Explanation of the first tip. Why it works, how to implement it, and what results you can expect. Include a specific example or data point to back this up.</p>
+<p><strong>Pro tip:</strong> Here's an insider tip to make this even more effective.</p>
+<h2>2. [Second Tip Title]</h2>
+<p>Explanation of the second tip. Be specific — generic advice doesn't help readers. Walk them through the exact steps to implement this.</p>
+<h2>3. [Third Tip Title]</h2>
+<p>Detail the third tip. Use bullet points if there are sub-steps:</p>
+<ul>
+  <li>Sub-step A</li>
+  <li>Sub-step B</li>
+  <li>Sub-step C</li>
+</ul>
+<h2>4. [Fourth Tip Title]</h2>
+<p>Continue with each tip, giving it enough detail to be genuinely useful. Aim for 200-300 words per tip.</p>
+<h2>5. [Fifth Tip Title]</h2>
+<p>For the final tip, make it especially valuable — save your best insight for last so readers feel rewarded for reading the full article.</p>
+<h2>Conclusion</h2>
+<p>Implementing even just 2-3 of these [topic] tips can make a significant difference for your business. The key is to start now and be consistent. Need help putting these into action? <a href="../contact.html">Contact SNAP Growth Marketing</a> — we're here to help!</p>
+<p><em>Which tip are you going to try first? Let us know in the comments!</em></p>`
+      },
+      news:{
+        title:'Announcing [New Feature/Service/News]: [Benefit]',
+        content:`<h2>We're Excited to Announce...</h2>
+<p>Today, we're thrilled to share some exciting news with you. [Brief, exciting description of the announcement in 1-2 sentences.]</p>
+<h2>What This Means for You</h2>
+<p>Starting [date], our clients and partners will have access to [new service/feature]. Here's a quick overview of what's included:</p>
+<ul>
+  <li>✅ Feature/Benefit 1</li>
+  <li>✅ Feature/Benefit 2</li>
+  <li>✅ Feature/Benefit 3</li>
+</ul>
+<h2>Why We Made This Decision</h2>
+<p>Our clients have been asking for [need] for a while now. After months of [development/research/planning], we're proud to deliver a solution that [addresses the need].</p>
+<h2>How to Get Started</h2>
+<ol>
+  <li>Step 1 — [Action]</li>
+  <li>Step 2 — [Action]</li>
+  <li>Step 3 — Contact us and we'll take care of the rest!</li>
+</ol>
+<h2>Special Launch Offer</h2>
+<p>To celebrate this launch, we're offering [special offer] for clients who sign up before [date]. <a href="../contact.html">Get in touch today</a> to take advantage of this limited-time offer.</p>
+<p>Have questions? Reach us at <a href="mailto:subash@snapgrowthmarketing.com">subash@snapgrowthmarketing.com</a> or call <a href="tel:+917397393219">+91 73973 93219</a>.</p>`
+      },
+      seo:{
+        title:'[Primary Keyword]: The Complete Guide for [Target Audience] in [Year]',
+        content:`<h2>What is [Primary Keyword]?</h2>
+<p>[Primary Keyword] refers to [clear, concise definition]. Understanding [topic] is crucial for [target audience] because [reason] — especially in today's competitive digital landscape.</p>
+<p>In this comprehensive guide, you'll discover:</p>
+<ul>
+  <li>What [topic] actually is and why it matters</li>
+  <li>The [X] most important [topic] strategies for [year]</li>
+  <li>Step-by-step implementation guide</li>
+  <li>Common mistakes to avoid</li>
+  <li>How to measure your results</li>
+</ul>
+<h2>Why [Primary Keyword] Matters for Your Business</h2>
+<p>According to recent data, [statistic about the topic]. This means [implication for the reader]. Businesses that prioritize [topic] see [specific result] on average.</p>
+<h2>The [X] Key Elements of [Primary Keyword]</h2>
+<h3>1. [First Element]</h3>
+<p>Deep dive into the first element. Use data, examples, and actionable advice. Mention the focus keyword naturally in context.</p>
+<h3>2. [Second Element]</h3>
+<p>Explain the second key element. Include a specific example from your experience or a client case study.</p>
+<h3>3. [Third Element]</h3>
+<p>Continue building on each element systematically, providing real value the reader can act on immediately.</p>
+<h2>How to Implement [Primary Keyword]: A Step-by-Step Action Plan</h2>
+<ol>
+  <li><strong>Week 1:</strong> Audit your current [situation] and identify gaps</li>
+  <li><strong>Week 2-3:</strong> Implement the core [strategies/changes]</li>
+  <li><strong>Week 4:</strong> Measure results and optimize</li>
+  <li><strong>Ongoing:</strong> Continue refining based on performance data</li>
+</ol>
+<h2>Common [Primary Keyword] Mistakes (And How to Avoid Them)</h2>
+<p>Even experienced marketers make these errors. Here's what to watch out for:</p>
+<ul>
+  <li><strong>Mistake 1:</strong> [Error] — Instead, do [correct approach]</li>
+  <li><strong>Mistake 2:</strong> [Error] — The right way is to [correct approach]</li>
+  <li><strong>Mistake 3:</strong> [Error] — You should always [correct approach]</li>
+</ul>
+<h2>Measuring Your [Primary Keyword] Success</h2>
+<p>Track these key metrics to ensure your [topic] efforts are paying off:</p>
+<ul>
+  <li>Metric 1: [What to measure and how often]</li>
+  <li>Metric 2: [What to measure and what's a good benchmark]</li>
+  <li>Metric 3: [What tools to use for tracking]</li>
+</ul>
+<h2>Frequently Asked Questions About [Primary Keyword]</h2>
+<p><strong>Q: [Common question]?</strong><br/>A: [Concise, helpful answer]</p>
+<p><strong>Q: [Another common question]?</strong><br/>A: [Concise, helpful answer]</p>
+<h2>Conclusion</h2>
+<p>[Primary Keyword] is [summary statement about its importance]. By following the strategies outlined in this guide, you can [expected outcome] and [secondary benefit].</p>
+<p>Need professional help with [topic]? <a href="../contact.html">Get in touch with SNAP Growth Marketing</a> — we've helped 150+ businesses achieve [result].</p>`
+      }
+    };
+
+    function applyTemplate(tpl){
+      const t = TEMPLATES[tpl]||TEMPLATES.blank;
+      if(document.getElementById('post-title').value===''||confirm('Apply template? This will replace the current content.')){
+        if(t.title) document.getElementById('post-title').value = t.title;
+        document.getElementById('rich-editor').innerHTML = t.content;
+        updateWordCount();
+        showToast('Template applied! ✓');
+      }
+    }
+
+    // Template buttons
+    document.querySelectorAll('.tpl-btn').forEach(btn=>{
+      btn.addEventListener('click',function(){
+        document.querySelectorAll('.tpl-btn').forEach(b=>b.classList.remove('active'));
+        this.classList.add('active');
+        applyTemplate(this.dataset.tpl);
+      });
+    });
+
+    // Select template from URL param
+    if(tplParam){
+      document.querySelectorAll('.tpl-btn').forEach(b=>b.classList.remove('active'));
+      const tBtn = document.querySelector(`.tpl-btn[data-tpl="${tplParam}"]`);
+      if(tBtn) tBtn.classList.add('active');
+    }
+
+    // Slug generator
+    document.getElementById('slug-gen').addEventListener('click',()=>{
+      const title = document.getElementById('post-title').value;
+      document.getElementById('post-slug').value = slugify(title);
+    });
+    document.getElementById('post-title').addEventListener('input',function(){
+      if(!editId) document.getElementById('post-slug').value = slugify(this.value);
+    });
+
+    // Char counters
+    function setupCounter(inputId, countId, max){
+      const el = document.getElementById(inputId);
+      const cnt = document.getElementById(countId);
+      if(!el||!cnt) return;
+      const update = ()=>{ cnt.textContent=`${el.value.length} / ${max} characters`; };
+      el.addEventListener('input', update); update();
+    }
+    setupCounter('post-excerpt','excerpt-count',160);
+    setupCounter('seo-desc','seo-desc-count',160);
+    const seoT=document.getElementById('seo-title');
+    const seoTC=document.getElementById('seo-title-count');
+    seoT.addEventListener('input',()=>{seoTC.textContent=`${seoT.value.length} / 60`;});
+
+    // Featured image preview
+    document.getElementById('post-image').addEventListener('input', updatePreviewImg);
+    function updatePreviewImg(){
+      const url = document.getElementById('post-image').value;
+      const img = document.getElementById('img-preview');
+      const ph = document.getElementById('img-placeholder');
+      if(url){img.src=url;img.style.display='block';ph.style.display='none';}
+      else{img.style.display='none';ph.style.display='flex';}
+    }
+
+    // Word count
+    document.getElementById('rich-editor').addEventListener('input', updateWordCount);
+    function updateWordCount(){
+      const text = document.getElementById('rich-editor').innerText||'';
+      const words = text.trim().split(/\s+/).filter(w=>w.length>0);
+      document.getElementById('wc-words').textContent = words.length;
+      document.getElementById('wc-chars').textContent = text.length;
+      const paras = document.getElementById('rich-editor').querySelectorAll('p,h2,h3,h4,li').length;
+      document.getElementById('wc-paras').textContent = paras;
+      // Auto read time
+      document.getElementById('post-read-time').value = Math.max(1,Math.ceil(words.length/200));
+    }
+
+    // Toolbar functions
+    function fmt(cmd){ document.execCommand(cmd, false, null); document.getElementById('rich-editor').focus(); }
+    function fmtBlock(tag){
+      if(!tag) return;
+      document.execCommand('formatBlock', false, tag);
+      document.getElementById('rich-editor').focus();
+    }
+    function insertLink(){
+      const url = prompt('Enter link URL:', 'https://');
+      if(url){ const text = prompt('Link text:','Click here'); document.execCommand('insertHTML',false,`<a href="${url}" target="_blank">${text||url}</a>`); }
+    }
+    function insertImage(){
+      const url = prompt('Enter image URL:');
+      if(url) document.execCommand('insertHTML',false,`<img src="${url}" alt="Image" style="max-width:100%;border-radius:8px;margin:12px 0;" />`);
+    }
+    function insertDivider(){ document.execCommand('insertHTML',false,'<hr style="border:none;border-top:1px solid rgba(255,255,255,0.1);margin:24px 0;" />'); }
+    function insertCallout(){
+      document.execCommand('insertHTML',false,`<div style="background:rgba(0,85,204,0.15);border-left:4px solid #0055cc;border-radius:0 8px 8px 0;padding:16px 20px;margin:20px 0;"><strong>💡 Pro Tip:</strong> Add your tip or important note here.</div>`);
+    }
+    function insertTable(){
+      document.execCommand('insertHTML',false,`<table style="width:100%;border-collapse:collapse;margin:20px 0;"><thead><tr><th style="padding:10px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);text-align:left;">Column 1</th><th style="padding:10px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);text-align:left;">Column 2</th><th style="padding:10px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);text-align:left;">Column 3</th></tr></thead><tbody><tr><td style="padding:10px;border:1px solid rgba(255,255,255,0.1);">Data 1</td><td style="padding:10px;border:1px solid rgba(255,255,255,0.1);">Data 2</td><td style="padding:10px;border:1px solid rgba(255,255,255,0.1);">Data 3</td></tr><tr><td style="padding:10px;border:1px solid rgba(255,255,255,0.1);">Data 4</td><td style="padding:10px;border:1px solid rgba(255,255,255,0.1);">Data 5</td><td style="padding:10px;border:1px solid rgba(255,255,255,0.1);">Data 6</td></tr></tbody></table>`);
+    }
+
+    // SEO section toggle
+    function toggleSection(id){
+      const b=document.getElementById(id);
+      const a=document.getElementById('seo-arrow');
+      b.classList.toggle('collapsed');
+      a.style.transform=b.classList.contains('collapsed')?'rotate(-90deg)':'rotate(0)';
+    }
+
+    // Save post
+    function collectPost(status){
+      return {
+        id: currentPostId || Date.now().toString(),
+        title: document.getElementById('post-title').value.trim(),
+        slug: document.getElementById('post-slug').value.trim(),
+        excerpt: document.getElementById('post-excerpt').value.trim(),
+        content: document.getElementById('rich-editor').innerHTML,
+        status: status||document.getElementById('post-status').value,
+        featured: document.getElementById('post-featured').checked,
+        category: document.getElementById('post-category').value,
+        tags: document.getElementById('post-tags').value.split(',').map(t=>t.trim()).filter(Boolean),
+        image: document.getElementById('post-image').value.trim(),
+        author: document.getElementById('post-author').value.trim(),
+        readTime: document.getElementById('post-read-time').value,
+        date: document.getElementById('post-date').value,
+        seoTitle: document.getElementById('seo-title').value.trim(),
+        seoDesc: document.getElementById('seo-desc').value.trim(),
+        focusKw: document.getElementById('focus-kw').value.trim(),
+        createdAt: currentPostId ? (getPosts().find(p=>p.id===currentPostId)||{}).createdAt || new Date().toISOString() : new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    document.getElementById('btn-draft').addEventListener('click',()=>{
+      const post = collectPost('draft');
+      if(!post.title){ showToast('⚠️ Please enter a title','error'); return; }
+      savePost(post); currentPostId=post.id;
+      showToast('✅ Saved as draft!');
+    });
+    document.getElementById('btn-publish').addEventListener('click',()=>{
+      const post = collectPost('published');
+      if(!post.title){ showToast('⚠️ Please enter a title','error'); return; }
+      if(!post.excerpt){ showToast('⚠️ Add an excerpt for better SEO','warn'); }
+      savePost(post); currentPostId=post.id;
+      showToast('🚀 Post published!');
+    });
+
+    // Preview
+    document.getElementById('btn-preview').addEventListener('click',()=>{
+      const title = document.getElementById('post-title').value||'Untitled';
+      const content = document.getElementById('rich-editor').innerHTML;
+      const cat = document.getElementById('post-category').value;
+      const author = document.getElementById('post-author').value;
+      const date = document.getElementById('post-date').value;
+      const img = document.getElementById('post-image').value;
+      document.getElementById('preview-body').innerHTML = `
+        <div class="preview-article">
+          ${img?`<img src="${img}" alt="${title}" class="preview-hero-img" onerror="this.style.display='none'" />`:''}
+          <div class="preview-meta"><span class="cat-badge" style="background:#0055cc">${cat}</span><span>${author}</span><span>${date}</span></div>
+          <h1>${title}</h1>
+          <div class="preview-content">${content}</div>
+        </div>`;
+      document.getElementById('preview-modal').classList.add('open');
+    });
+    function closePreview(){ document.getElementById('preview-modal').classList.remove('open'); }
+    document.getElementById('preview-modal').addEventListener('click',function(e){ if(e.target===this) closePreview(); });
+
+    // Sidebar
+    document.getElementById('logout-btn').addEventListener('click',()=>{ sessionStorage.removeItem('snap_admin'); window.location.href='index.html'; });
+    document.getElementById('sidebar-toggle').addEventListener('click',()=>{ document.getElementById('sidebar').classList.toggle('collapsed'); });
+  </script>
+</body>
+</html>

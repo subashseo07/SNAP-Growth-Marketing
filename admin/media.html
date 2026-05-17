@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Library | SNAP Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    /* ─── PAGE LAYOUT ─── */
+    .media-page { display:flex; flex-direction:column; height:100%; overflow:hidden; }
+    .media-topbar {
+      display:flex; align-items:center; gap:12px; padding:16px 24px;
+      border-bottom:1px solid rgba(255,255,255,0.07); flex-shrink:0;
+      background:rgba(255,255,255,0.02); flex-wrap:wrap;
+    }
+    .media-topbar h2 { font-size:1rem; font-weight:700; color:#f8fafc; margin-right:auto; display:flex; align-items:center; gap:8px; }
+    .btn-add-new {
+      padding:9px 20px; background:linear-gradient(135deg,#0055cc,#22c55e);
+      border:none; border-radius:9px; color:#fff; font-weight:700; font-size:0.85rem;
+      cursor:pointer; font-family:inherit; display:flex; align-items:center; gap:7px;
+    }
+    .filter-bar {
+      display:flex; align-items:center; gap:8px; padding:12px 24px;
+      border-bottom:1px solid rgba(255,255,255,0.07); flex-shrink:0; flex-wrap:wrap;
+    }
+    .fib { padding:6px 16px; border-radius:20px; border:1px solid rgba(255,255,255,0.1); background:transparent; color:#64748b; font-family:inherit; font-size:0.82rem; cursor:pointer; transition:all 0.2s; }
+    .fib.on { background:rgba(0,85,204,0.2); border-color:rgba(0,85,204,0.4); color:#60a5fa; }
+    .ms { position:relative; margin-left:auto; }
+    .ms input { padding:8px 14px 8px 34px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:20px; color:#f1f5f9; font-family:inherit; font-size:0.83rem; width:200px; transition:border-color 0.2s; }
+    .ms input:focus { outline:none; border-color:#0055cc; }
+    .ms i { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#475569; font-size:0.8rem; }
+
+    /* ─── BODY SPLIT ─── */
+    .media-body { display:flex; flex:1; overflow:hidden; }
+
+    /* ─── UPLOAD ZONE (collapsed by default) ─── */
+    .upload-zone-wrap { padding:16px 24px 0; display:none; }
+    .upload-zone-wrap.show { display:block; }
+    .drop-zone {
+      border:2px dashed rgba(0,85,204,0.45); border-radius:14px;
+      padding:32px 20px; text-align:center; cursor:pointer; transition:all 0.2s;
+      background:rgba(0,85,204,0.04);
+    }
+    .drop-zone.over { border-color:#22c55e; background:rgba(34,197,94,0.07); }
+    .drop-zone:hover { background:rgba(0,85,204,0.08); border-color:#0055cc; }
+    .drop-zone i { font-size:2rem; color:#1a7af0; display:block; margin-bottom:8px; }
+    .drop-zone h4 { color:#e2e8f0; margin-bottom:4px; font-size:0.95rem; }
+    .drop-zone p { color:#64748b; font-size:0.8rem; }
+    #file-input { display:none; }
+
+    /* ─── GRID ─── */
+    .grid-wrap { flex:1; overflow-y:auto; padding:16px 24px; }
+    .media-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; }
+    .mc {
+      position:relative; border-radius:10px; overflow:hidden; cursor:pointer;
+      border:3px solid transparent; transition:all 0.15s; background:#0d1829; aspect-ratio:1;
+    }
+    .mc:hover { border-color:rgba(0,85,204,0.45); }
+    .mc.sel { border-color:#0055cc; box-shadow:0 0 0 2px rgba(0,85,204,0.3); }
+    .mc img { width:100%; height:100%; object-fit:cover; display:block; }
+    .mc-check {
+      position:absolute; top:5px; left:5px; width:22px; height:22px;
+      background:#0055cc; border-radius:50%; display:none; align-items:center;
+      justify-content:center; color:#fff; font-size:0.7rem;
+    }
+    .mc.sel .mc-check { display:flex; }
+    .mc-badge {
+      position:absolute; bottom:5px; left:5px; padding:2px 7px; border-radius:4px;
+      font-size:0.62rem; font-weight:800; text-transform:uppercase; letter-spacing:.03em;
+    }
+    .badge-live { background:rgba(34,197,94,0.85); color:#fff; }
+    .badge-local { background:rgba(249,115,22,0.85); color:#fff; }
+    .empty-state { text-align:center; padding:60px 20px; color:#475569; grid-column:1/-1; }
+    .empty-state i { font-size:2.5rem; display:block; margin-bottom:12px; color:#1e293b; }
+
+    /* ─── DETAILS PANEL ─── */
+    .detail-panel {
+      width:0; overflow:hidden; flex-shrink:0; border-left:1px solid transparent;
+      transition:width 0.25s ease; display:flex; flex-direction:column; background:#050c18;
+    }
+    .detail-panel.open {
+      width:300px; border-left-color:rgba(255,255,255,0.08); overflow-y:auto;
+    }
+    .dp-inner { padding:20px; display:flex; flex-direction:column; gap:14px; min-width:300px; }
+    .dp-img { width:100%; border-radius:10px; overflow:hidden; background:#0d1829; }
+    .dp-img img { width:100%; display:block; object-fit:cover; max-height:180px; }
+    .dp-meta { font-size:0.75rem; color:#475569; line-height:1.7; }
+    .dp-meta strong { color:#94a3b8; }
+    .dp-warn {
+      background:rgba(249,115,22,0.1); border:1px solid rgba(249,115,22,0.25);
+      border-radius:8px; padding:8px 10px; font-size:0.75rem; color:#f97316;
+      display:flex; gap:6px; align-items:flex-start;
+    }
+    .dp-url-box {
+      background:rgba(0,0,0,0.3); border-radius:8px; padding:8px 10px;
+      display:flex; align-items:center; gap:6px;
+    }
+    .dp-url-box span {
+      flex:1; font-family:monospace; font-size:0.72rem; color:#22c55e;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .dp-copy { background:rgba(0,85,204,0.25); border:1px solid rgba(0,85,204,0.3); color:#60a5fa; border-radius:6px; padding:4px 10px; font-size:0.73rem; cursor:pointer; white-space:nowrap; font-family:inherit; }
+    .dp-copy:hover { background:rgba(0,85,204,0.4); }
+    .dp-field label { display:block; color:#64748b; font-size:0.73rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; margin-bottom:5px; }
+    .dp-field input, .dp-field textarea {
+      width:100%; padding:8px 10px; background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.1); border-radius:8px; color:#e2e8f0;
+      font-size:0.83rem; font-family:inherit; transition:border-color 0.2s;
+    }
+    .dp-field input:focus, .dp-field textarea:focus { outline:none; border-color:#0055cc; }
+    .dp-field textarea { resize:vertical; min-height:56px; }
+    .dp-slug { font-size:0.7rem; color:#475569; margin-top:3px; font-family:monospace; }
+    .dp-actions { display:flex; gap:8px; padding-top:4px; }
+    .dp-save { flex:1; padding:9px 14px; background:linear-gradient(135deg,#0055cc,#22c55e); border:none; border-radius:8px; color:#fff; font-weight:700; font-size:0.82rem; cursor:pointer; font-family:inherit; display:flex; align-items:center; justify-content:center; gap:6px; }
+    .dp-dl { padding:9px 12px; background:rgba(249,115,22,0.15); border:1px solid rgba(249,115,22,0.3); color:#f97316; border-radius:8px; cursor:pointer; font-size:0.82rem; }
+    .dp-del { padding:9px 12px; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.2); color:#f87171; border-radius:8px; cursor:pointer; font-size:0.82rem; }
+    .dp-close { display:none; }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar { display:flex; gap:16px; padding:10px 24px; border-bottom:1px solid rgba(255,255,255,0.06); flex-shrink:0; }
+    .sb { font-size:0.8rem; color:#64748b; }
+    .sb strong { color:#e2e8f0; font-weight:700; }
+
+    @media(max-width:768px){
+      .detail-panel.open { width:100%; position:fixed; inset:0; z-index:400; border:none; overflow-y:auto; }
+      .dp-close { display:block; background:none; border:none; color:#64748b; font-size:1.1rem; cursor:pointer; align-self:flex-end; }
+    }
+  </style>
+</head>
+<body>
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <img src="../images/logo.png" alt="SNAP" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+    <span style="display:none;font-size:1.2rem;font-weight:800;color:#fff;">SNAP<span style="color:#22c55e;">.</span></span>
+    <span class="sidebar-label">Admin Panel</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+    <a href="blog-editor.html" class="nav-item"><i class="fas fa-pen-nib"></i><span>New Post</span></a>
+    <a href="blog-manager.html" class="nav-item"><i class="fas fa-list-ul"></i><span>All Posts</span></a>
+    <a href="leads.html" class="nav-item"><i class="fas fa-users"></i><span>Leads</span></a>
+    <a href="media.html" class="nav-item active"><i class="fas fa-images"></i><span>Media</span></a>
+    <div class="nav-divider"></div>
+    <a href="../index.html" class="nav-item" target="_blank"><i class="fas fa-external-link-alt"></i><span>View Site</span></a>
+    <a href="#" class="nav-item nav-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<div class="main-wrap">
+  <header class="topbar">
+    <button class="sidebar-toggle" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+    <div class="topbar-title"><i class="fas fa-photo-video" style="color:#f97316;margin-right:8px;"></i>Media Library</div>
+    <div class="topbar-user"><i class="fas fa-user-circle"></i> Admin</div>
+  </header>
+
+  <div class="media-page">
+
+    <!-- TOP BAR -->
+    <div class="media-topbar">
+      <h2><i class="fas fa-images" style="color:#f97316;"></i> All Media</h2>
+      <button class="btn-add-new" id="btn-add-new" onclick="toggleUploadZone()">
+        <i class="fas fa-plus"></i> Add New Media
+      </button>
+      <button class="btn-add-new" style="background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);color:#22c55e;" onclick="openUrlModal()">
+        <i class="fas fa-link"></i> Add from URL
+      </button>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <button class="fib on" id="fb-all"    onclick="setFilter('all')">All</button>
+      <button class="fib"    id="fb-live"   onclick="setFilter('live')">🟢 Live on Server</button>
+      <button class="fib"    id="fb-local"  onclick="setFilter('local')">🟠 Local Preview</button>
+      <div class="ms"><i class="fas fa-search"></i><input type="text" id="msearch" placeholder="Search media…" oninput="render()" /></div>
+    </div>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+      <div class="sb">All: <strong id="st-all">0</strong></div>
+      <div class="sb">Live: <strong id="st-live" style="color:#22c55e;">0</strong></div>
+      <div class="sb">Local: <strong id="st-local" style="color:#f97316;">0</strong></div>
+    </div>
+
+    <!-- UPLOAD ZONE -->
+    <div class="upload-zone-wrap" id="upload-zone-wrap">
+      <div class="drop-zone" id="drop-zone"
+           ondragover="ev.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')"
+           ondrop="onDrop(event)" onclick="document.getElementById('file-input').click()">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <h4>Drop images here or click to select</h4>
+        <p>JPG · PNG · WebP · GIF · SVG — max 10 MB each</p>
+        <p style="margin-top:8px;color:#334155;font-size:0.75rem;">Local uploads are for preview. Download &amp; upload to <code style="color:#22c55e;">public_html/images/uploads/</code> for live URL.</p>
+      </div>
+      <input type="file" id="file-input" accept="image/*" multiple onchange="onFileSelect(this.files)" />
+    </div>
+
+    <!-- BODY SPLIT -->
+    <div class="media-body">
+
+      <!-- GRID -->
+      <div class="grid-wrap" id="grid-wrap"
+           ondragover="event.preventDefault();document.getElementById('drop-zone')?.classList.add('over')"
+           ondrop="onDrop(event)">
+        <div class="media-grid" id="media-grid">
+          <div class="empty-state"><i class="fas fa-images"></i><p>No media yet.<br>Click <strong>Add New Media</strong> to upload images.</p></div>
+        </div>
+      </div>
+
+      <!-- DETAILS PANEL -->
+      <div class="detail-panel" id="detail-panel">
+        <div class="dp-inner">
+          <button class="dp-close" id="dp-close-btn" onclick="closePanel()"><i class="fas fa-times"></i></button>
+          <div class="dp-img"><img id="dp-img" src="" alt="" /></div>
+          <div class="dp-meta" id="dp-meta"></div>
+          <div class="dp-warn" id="dp-warn" style="display:none;">
+            <i class="fas fa-exclamation-triangle" style="flex-shrink:0;margin-top:1px;"></i>
+            <span>Local preview only — not live on your website. Download the file and upload it to Hostinger → <code>public_html/images/uploads/</code></span>
+          </div>
+          <div class="dp-url-box">
+            <span id="dp-url"></span>
+            <button class="dp-copy" onclick="copyUrl()"><i class="fas fa-copy"></i> Copy</button>
+          </div>
+
+          <div class="dp-field">
+            <label>Title <span style="text-transform:none;font-weight:400;color:#334155;">(URL Slug)</span></label>
+            <input type="text" id="dp-title" placeholder="image-title-here" oninput="updateSlugHint()" />
+            <div class="dp-slug" id="dp-slug"></div>
+          </div>
+          <div class="dp-field">
+            <label>Alt Text</label>
+            <input type="text" id="dp-alt" placeholder="Describe the image (SEO + accessibility)" />
+          </div>
+          <div class="dp-field">
+            <label>Caption</label>
+            <textarea id="dp-caption" placeholder="Optional caption shown below image in blog posts"></textarea>
+          </div>
+          <div class="dp-field">
+            <label>Description</label>
+            <textarea id="dp-desc" placeholder="Internal notes about this image"></textarea>
+          </div>
+
+          <div class="dp-actions">
+            <button class="dp-save" onclick="saveDetails()"><i class="fas fa-save"></i> Save</button>
+            <button class="dp-dl" id="dp-dl" title="Download file" onclick="dlFile()"><i class="fas fa-download"></i></button>
+            <button class="dp-del" title="Delete" onclick="delFile()"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD FROM URL MODAL -->
+<div class="modal-overlay" id="url-modal">
+  <div class="modal-box" style="max-width:540px;">
+    <div class="modal-header">
+      <h3><i class="fas fa-link" style="color:#22c55e;"></i> Add Image from URL</h3>
+      <button class="modal-close" onclick="closeUrlModal()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div style="background:rgba(34,197,94,0.07);border:1px solid rgba(34,197,94,0.2);border-radius:10px;padding:12px 14px;font-size:0.8rem;color:#64748b;margin-bottom:18px;">
+      <i class="fas fa-server" style="color:#22c55e;margin-right:6px;"></i>
+      First upload your image to Hostinger File Manager →
+      <code style="color:#22c55e;font-size:0.78rem;">public_html/images/uploads/</code>
+      then paste the URL below.
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div>
+        <label class="editor-label">Image URL *</label>
+        <input type="url" id="um-url" class="editor-input" placeholder="https://snapgrowthmarketing.com/images/uploads/my-image.jpg" />
+      </div>
+      <div>
+        <label class="editor-label">Title <span style="color:#475569;font-weight:400;">(becomes URL slug)</span></label>
+        <input type="text" id="um-title" class="editor-input" placeholder="my-image-name" oninput="document.getElementById('um-slug').textContent=slugify(this.value)" />
+        <div class="dp-slug" id="um-slug" style="margin-top:4px;"></div>
+      </div>
+      <div>
+        <label class="editor-label">Alt Text</label>
+        <input type="text" id="um-alt" class="editor-input" placeholder="Describe the image" />
+      </div>
+      <div>
+        <label class="editor-label">Caption</label>
+        <input type="text" id="um-caption" class="editor-input" placeholder="Optional" />
+      </div>
+      <div>
+        <label class="editor-label">Description</label>
+        <textarea id="um-desc" class="editor-textarea" rows="2" placeholder="Optional"></textarea>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:20px;justify-content:flex-end;">
+      <button class="btn-outline-admin" onclick="closeUrlModal()">Cancel</button>
+      <button class="btn-publish" onclick="addFromUrl()"><i class="fas fa-plus"></i> Add to Library</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="admin.js"></script>
+<script>
+requireAuth();
+
+/* ── Constants ── */
+const SITE   = 'https://snapgrowthmarketing.com';
+const UPATH  = '/images/uploads/';
+let   CUR    = null; // selected id
+let   FILTER = 'all';
+
+/* ── Utils ── */
+const $ = id => document.getElementById(id);
+function slugify(s){ return (s||'').toLowerCase().trim().replace(/[^a-z0-9\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,''); }
+function ext(n){ const p=n.lastIndexOf('.'); return p>-1?n.slice(p+1).toLowerCase():'jpg'; }
+function fmtSz(b){ if(!b)return '—'; if(b<1024)return b+'B'; if(b<1048576)return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(1)+' MB'; }
+function fmtD(){ return new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}); }
+function uid(){ return 'img'+Date.now()+Math.random().toString(36).slice(2,5); }
+
+/* ── Storage ── */
+function all(){ try{ return JSON.parse(localStorage.getItem('snap_media')||'[]'); }catch(e){ return []; } }
+function put(a){ localStorage.setItem('snap_media',JSON.stringify(a)); }
+
+/* ── Stats ── */
+function stats(){
+  const a=all();
+  $('st-all').textContent   = a.length;
+  $('st-live').textContent  = a.filter(m=>m.kind==='live').length;
+  $('st-local').textContent = a.filter(m=>m.kind==='local').length;
+}
+
+/* ── URL builder ── */
+function liveUrl(m){
+  if(m.kind==='live') return m.origUrl||SITE+UPATH+m.title+'.'+m.ext;
+  return SITE+UPATH+m.title+'.'+m.ext; // shows expected URL even for local
+}
+
+/* ── FILTER ── */
+function setFilter(f){
+  FILTER=f;
+  ['all','live','local'].forEach(x=>$('fb-'+x)?.classList.toggle('on',x===f));
+  render();
+}
+
+/* ── RENDER GRID ── */
+function render(){
+  const q=($('msearch').value||'').toLowerCase();
+  let items=all();
+  if(FILTER!=='all') items=items.filter(m=>m.kind===FILTER);
+  if(q) items=items.filter(m=>(m.title+' '+m.alt+' '+m.name).toLowerCase().includes(q));
+  stats();
+  const g=$('media-grid');
+  if(!items.length){
+    g.innerHTML=`<div class="empty-state"><i class="fas fa-images"></i><p>No media found.<br>Click <strong>Add New Media</strong> to upload.</p></div>`;
+    return;
+  }
+  g.innerHTML=items.map(m=>`
+    <div class="mc${CUR===m.id?' sel':''}" id="mc-${m.id}" onclick="select('${m.id}')">
+      <img src="${m.url}" alt="${m.alt||m.title}"
+           onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect fill=%22%230d1829%22 width=%22100%25%22 height=%22100%25%22/%3E%3Ctext x=%2250%25%22 y=%2252%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23334155%22 font-size=%2211%22%3ENo Preview%3C/text%3E%3C/svg%3E'" />
+      <div class="mc-check"><i class="fas fa-check"></i></div>
+      <span class="mc-badge ${m.kind==='live'?'badge-live':'badge-local'}">${m.kind==='live'?'LIVE':'LOCAL'}</span>
+    </div>
+  `).join('');
+}
+
+/* ── SELECT IMAGE ── */
+function select(id){
+  CUR=id;
+  const m=all().find(x=>x.id===id);
+  if(!m) return;
+  render(); // re-render to show selection
+
+  // Populate panel
+  $('dp-img').src     = m.url;
+  $('dp-meta').innerHTML = `<strong>${m.name}</strong><br>${fmtSz(m.size)} &bull; ${m.date||'—'}`;
+  $('dp-warn').style.display = m.kind==='local'?'flex':'none';
+  $('dp-dl').style.display    = m.kind==='local'?'inline-flex':'none';
+  $('dp-url').textContent     = m.kind==='live'?(m.origUrl||liveUrl(m)):liveUrl(m);
+  $('dp-title').value         = m.title||'';
+  $('dp-alt').value           = m.alt||'';
+  $('dp-caption').value       = m.caption||'';
+  $('dp-desc').value          = m.desc||'';
+  updateSlugHint();
+
+  $('detail-panel').classList.add('open');
+}
+
+function closePanel(){ $('detail-panel').classList.remove('open'); CUR=null; render(); }
+
+function updateSlugHint(){
+  const t=$('dp-title').value;
+  const s=slugify(t);
+  const m=all().find(x=>x.id===CUR);
+  const e=m?.ext||'jpg';
+  $('dp-slug').textContent = s ? UPATH+s+'.'+e : '';
+  // live-update URL display
+  if(m) $('dp-url').textContent = m.kind==='live'?(m.origUrl||SITE+UPATH+s+'.'+e):SITE+UPATH+s+'.'+e;
+}
+
+/* ── COPY URL ── */
+function copyUrl(){
+  const url=$('dp-url').textContent;
+  if(!url){ toast('No URL available'); return; }
+  const m=all().find(x=>x.id===CUR);
+  if(m?.kind==='local'){ toast('⚠ Local image — download & upload to Hostinger first to get a live URL'); return; }
+  navigator.clipboard.writeText(url).then(()=>toast('✅ URL copied to clipboard!'));
+}
+
+/* ── SAVE DETAILS ── */
+function saveDetails(){
+  if(!CUR){ toast('Select an image first'); return; }
+  const a=all(), i=a.findIndex(m=>m.id===CUR);
+  if(i<0) return;
+  a[i].title   = slugify($('dp-title').value) || a[i].title;
+  a[i].alt     = $('dp-alt').value;
+  a[i].caption = $('dp-caption').value;
+  a[i].desc    = $('dp-desc').value;
+  put(a); render(); stats();
+  toast('✅ Details saved!');
+}
+
+/* ── DOWNLOAD ── */
+function dlFile(){
+  const m=all().find(x=>x.id===CUR);
+  if(!m||!m.url.startsWith('data:')){ toast('Nothing to download'); return; }
+  const a=document.createElement('a'); a.href=m.url; a.download=m.name; a.click();
+  toast('Downloaded! Now upload to: Hostinger → public_html/images/uploads/');
+}
+
+/* ── DELETE ── */
+function delFile(){
+  if(!CUR||!confirm('Delete this image from the library?')) return;
+  put(all().filter(m=>m.id!==CUR));
+  CUR=null;
+  $('detail-panel').classList.remove('open');
+  render(); stats(); toast('Deleted');
+}
+
+/* ── UPLOAD TOKEN (must match upload.php) ── */
+const UPLOAD_TOKEN = 'snap_media_2024';
+
+/* ── UPLOAD PROGRESS OVERLAY ── */
+function showProgress(msg){
+  let ov = document.getElementById('upload-ov');
+  if(!ov){
+    ov = document.createElement('div');
+    ov.id = 'upload-ov';
+    ov.style.cssText = 'position:fixed;inset:0;background:rgba(5,12,24,0.85);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;gap:16px;';
+    ov.innerHTML = `<div style="width:56px;height:56px;border:4px solid rgba(0,85,204,0.3);border-top-color:#0055cc;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div id="ov-msg" style="color:#e2e8f0;font-size:0.95rem;font-weight:600;"></div><style>@keyframes spin{to{transform:rotate(360deg)}}</style>`;
+    document.body.appendChild(ov);
+  }
+  document.getElementById('ov-msg').textContent = msg;
+  ov.style.display = 'flex';
+}
+function hideProgress(){ const ov = document.getElementById('upload-ov'); if(ov) ov.style.display = 'none'; }
+
+/* ── FILE UPLOAD ── */
+function onFileSelect(files){
+  $('upload-zone-wrap').classList.remove('show');
+  const arr = Array.from(files).filter(f=>{
+    if(f.size > 10*1024*1024){ toast('⚠ '+f.name+' too large (max 10MB)'); return false; }
+    return true;
+  });
+  if(!arr.length) return;
+  uploadNext(arr, 0);
+}
+
+function uploadNext(files, idx){
+  if(idx >= files.length){
+    hideProgress();
+    toast('✅ '+files.length+' image'+(files.length>1?'s':'')+' uploaded to server!');
+    render(); stats();
+    return;
+  }
+  const file = files[idx];
+  showProgress('Uploading '+file.name+' ('+(idx+1)+'/'+files.length+')');
+  const fd = new FormData();
+  fd.append('file', file);
+  fd.append('token', UPLOAD_TOKEN);
+  fd.append('slug', slugify(file.name.replace(/\.[^.]+$/, '')));
+
+  fetch('upload.php', { method:'POST', body:fd })
+    .then(r=>r.json())
+    .then(data=>{
+      if(data.success){
+        const a = all();
+        a.unshift({
+          id:uid(), kind:'live',
+          name:data.filename, title:slugify(data.filename.replace(/\.[^.]+$/,'')),
+          alt:'', caption:'', desc:'', ext:data.filename.split('.').pop(),
+          url:data.url, origUrl:data.url, size:data.size, date:fmtD()
+        });
+        put(a);
+        // Auto-open details to fill Alt/Title/Caption
+        CUR = a[0].id;
+        render(); stats();
+        select(a[0].id);
+      } else {
+        toast('❌ '+file.name+': '+(data.error||'Upload failed'));
+      }
+      uploadNext(files, idx+1);
+    })
+    .catch(err=>{
+      hideProgress();
+      toast('❌ Upload failed: '+err.message+'. Make sure upload.php is on the server.');
+    });
+}
+
+/* ── UPLOAD DROP ZONE TOGGLE ── */
+function toggleUploadZone(){
+  const w=$('upload-zone-wrap');
+  w.classList.toggle('show');
+  if(w.classList.contains('show')) w.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function onDrop(e){
+  e.preventDefault();
+  $('drop-zone')?.classList.remove('over');
+  onFileSelect(e.dataTransfer.files);
+}
+function openUrlModal(){ $('url-modal').classList.add('open'); }
+function closeUrlModal(){
+  $('url-modal').classList.remove('open');
+  ['um-url','um-title','um-alt','um-caption'].forEach(id=>$(id).value='');
+  $('um-desc').value=''; $('um-slug').textContent='';
+}
+function addFromUrl(){
+  const url=$('um-url').value.trim();
+  const title=$('um-title').value.trim();
+  if(!url){ toast('Enter a URL'); return; }
+  if(!url.startsWith('http')){ toast('URL must start with https://'); return; }
+  const a=all();
+  if(a.find(m=>m.origUrl===url)){ toast('This URL is already in your library'); return; }
+  const e=ext(url.split('?')[0].split('/').pop());
+  const slug=slugify(title||url.split('/').pop().replace(/\.[^.]+$/,''))||'image';
+  const item={
+    id:uid(), kind:'live',
+    name:url.split('/').pop(), title:slug, alt:$('um-alt').value,
+    caption:$('um-caption').value, desc:$('um-desc').value,
+    ext:e, url, origUrl:url, size:0, date:fmtD()
+  };
+  a.unshift(item); put(a);
+  closeUrlModal(); render(); stats();
+  toast('✅ Image added to library with live URL!');
+  setTimeout(()=>select(item.id),300);
+}
+
+/* ── TOAST ── */
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),4000); }
+
+/* ── SIDEBAR / LOGOUT ── */
+$('logout-btn').addEventListener('click',()=>{ sessionStorage.removeItem('snap_admin'); window.location.href='index.html'; });
+$('sidebar-toggle').addEventListener('click',()=>$('sidebar').classList.toggle('collapsed'));
+
+/* ── DRAG ON MAIN GRID ── */
+$('grid-wrap').addEventListener('dragover',e=>e.preventDefault());
+$('grid-wrap').addEventListener('drop',onDrop);
+
+/* ── INIT ── */
+render(); stats();
+</script>
+</body>
+</html>

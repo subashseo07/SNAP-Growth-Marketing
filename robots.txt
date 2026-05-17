@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Block admin panel from search engines
+Disallow: /admin/
+
+# Block setup files
+Disallow: /setup-logo.bat
+
+# Sitemap location
+Sitemap: https://snapgrowthmarketing.com/sitemap.xml
